@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contact · G3 Computing practice</title>
+<link rel="icon" type="image/png" sizes="96x96" href="favicon.png">
+<meta name="description" content="Contact G3 Computing practice: questions, problems, and schools or tutors who want access for a class.">
+<link rel="canonical" href="https://g3.comsul.net/contact">
+<meta property="og:type" content="website"><meta property="og:site_name" content="G3 Computing practice"><meta property="og:title" content="Contact · G3 Computing practice"><meta property="og:description" content="Contact G3 Computing practice: questions, problems, and schools or tutors who want access for a class."><meta property="og:url" content="https://g3.comsul.net/contact">
+<meta property="og:image" content="https://g3.comsul.net/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="pages.css"></head>
+<body>
+<div class="wrap">
+<div class="brand"><a href="./">G3 Computing practice</a><span>Step-by-step practice for Singapore's G3 Computing</span></div>
+<div class="card">
+<h1>Contact</h1>
+<p>Questions, ideas, or interested in working together? Use the form below.</p>
+
+<h2>Schools, tutors and teachers</h2>
+<p>If you would like to use the course with your students, work together on it, add units, or make a version of your own from it, please get in touch. Tell us who you are, what you have in mind, and which units or syllabus parts matter most to you.</p>
+
+<h2>Copyright</h2>
+<p>&copy; 2026 comsul. <b>All rights reserved.</b> The lessons, exercises, questions, code and design of this course are copyright material. You are welcome to study with it. Copying, hosting, adapting, selling or making derivative works needs written permission first, so please ask through the contact route below. Quotations from the syllabus remain the copyright of MOE and SEAB.</p>
+
+<h2>Send us a message</h2>
+<div id="formbox" hidden>
+<form id="enq" novalidate>
+<div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" required maxlength="100" autocomplete="name"></div>
+<div class="field"><label for="f-org">School or organisation <span class="opt">(optional)</span></label><input id="f-org" name="org" maxlength="150" autocomplete="organization"></div>
+<div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" required maxlength="200" autocomplete="email"></div>
+<div class="field"><label for="f-kind">I am a</label><select id="f-kind" name="kind"><option value="student">Student</option><option value="parent">Parent or guardian</option><option value="school">School or teacher</option><option value="tutor">Tutor or tuition centre</option><option value="other">Something else</option></select></div>
+<div class="field"><label for="f-msg">What would you like to do?</label><textarea id="f-msg" name="message" rows="6" required maxlength="4000"></textarea></div>
+<div class="hp" aria-hidden="true"><label>Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label></div>
+<div id="ts" class="ts"></div>
+<p><button type="submit" id="send" class="btn">Send message</button><span id="status" class="status" role="status"></span></p>
+</form>
+</div>
+<p id="noform">The message form is not available right now. You can still post on <a href="https://github.com/comsul/g3/discussions">GitHub Discussions</a> (public).</p>
+<script>
+const SITEKEY="0x4AAAAAAGedUW4gtz-sURho";   // Cloudflare Turnstile site key (public)
+const API="https://g3.comsul.net/api/enquiry";
+if(SITEKEY){
+  document.getElementById("formbox").hidden=false;document.getElementById("noform").hidden=true;
+  const s=document.createElement("script");s.src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";s.async=true;
+  s.onload=()=>{window.__ts=turnstile.render("#ts",{sitekey:SITEKEY});};document.head.appendChild(s);
+  const f=document.getElementById("enq"),st=document.getElementById("status"),btn=document.getElementById("send");
+  f.addEventListener("submit",async e=>{e.preventDefault();
+    const d=Object.fromEntries(new FormData(f));d.token=window.__ts!==undefined?turnstile.getResponse(window.__ts):"";
+    if(!d.name.trim()||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)||d.message.trim().length<10){st.textContent="Please fill in your name, a valid email and a short message.";return;}
+    if(!d.token){st.textContent="Please complete the check first.";return;}
+    btn.disabled=true;st.textContent="Sending...";
+    try{const r=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(d)});const j=await r.json();
+      if(j.ok){f.hidden=true;st.parentNode.insertAdjacentHTML("beforebegin","<div class=\"thanks\"><b>Thank you. Your message has been sent.</b> We will reply by email.</div>");}
+      else{st.className="status bad";st.textContent=j.error||"Sorry, that did not send.";btn.disabled=false;turnstile.reset(window.__ts);}}
+    catch(_){st.textContent="Sorry, that did not send. Please try again.";btn.disabled=false;}});
+}
+</script>
+
+<p>For public questions, ideas and corrections to a lesson or answer, you can also use <a href="https://github.com/comsul/g3/discussions">GitHub Discussions</a>. Anything posted there is public, so please do not include student names or other personal details.</p>
+
+</div>
+<p class="foot">&copy; 2026 comsul. All rights reserved. &middot; <a href="./">Course</a> &middot; <a href="units">Units</a> &middot; <a href="about">About</a> &middot; <a href="contact">Contact</a> &middot; <a href="privacy">Privacy</a> &middot; <a href="terms">Terms</a></p>
+</div>
+</body></html>

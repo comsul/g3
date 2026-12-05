@@ -1,0 +1,55 @@
+# G3 Computing practice
+
+> A step-by-step practice course for Singapore's G3 Computing (syllabus K349, the SEC syllabus assessed from 2027, which follows O-Level Computing 7155 with the same content and outcome numbers). It covers Python, spreadsheets and theory in short steps with hints and instant feedback. 20 of 22 planned units are built, covering 87 of 94 syllabus outcomes.
+
+The course is a web app at https://g3.comsul.net/. It is a student practice tool, not an official resource. All rights are reserved by the owner; quote and link, but do not reproduce the course content.
+
+## What it does
+- Python runs in the browser: students write and run code in an editor, and each exercise is checked against tests, with hints given before answers.
+- A spreadsheet grid with a formula engine checks the formulas students type, including whether they still work when the inputs change.
+- Theory practice is generated fresh each time (number conversions, logic gates, truth tables, networks and more), with the worked method shown.
+- Each unit has short lessons, exercises, quizzes and a self-check list, and every step is tagged with the syllabus outcome it practises.
+- A quick mixed quiz can be built from what a student has covered, a school term, or chosen units, and shows results by syllabus outcome.
+- A search box finds course steps and the official syllabus wording, with page numbers.
+- No account is needed. Progress is kept in the student's own browser, with several profiles per browser, and can be saved to a file or (optionally) to the student's own Google Drive.
+
+## Units built
+- [P1 Variables, input, numbers and decisions](https://g3.comsul.net/unit/P1) (Python; outcomes 2.2.1, 2.3.1-2.3.3, 2.3.5-2.3.7, 2.3.11, 2.4.6-2.4.9)
+- [P2 Loops and strings](https://g3.comsul.net/unit/P2) (Python; outcomes 2.3.8, 2.3.12, 2.4.1, 2.4.3, 2.5.1)
+- [P3 Lists and list algorithms by hand](https://g3.comsul.net/unit/P3) (Python; outcomes 2.3.9, 2.5.1)
+- [P4 Dictionaries and functions](https://g3.comsul.net/unit/P4) (Python; outcomes 2.3.10, 2.3.13, 2.3.14, 2.5.2)
+- [P5 Text files](https://g3.comsul.net/unit/P5) (Python; outcomes 2.3.4)
+- [P6 Problem solving, testing and debugging](https://g3.comsul.net/unit/P6) (Python; outcomes 2.1.1, 2.4.1-2.4.9, 2.5.3-2.5.5)
+- [S1 Cell references and logical functions](https://g3.comsul.net/unit/S1) (Spreadsheets; outcomes 3.1.1, 3.2.1)
+- [S2 Maths, statistics, text and date functions](https://g3.comsul.net/unit/S2) (Spreadsheets; outcomes 3.2.2, 3.2.3, 3.2.5)
+- [S3 Lookups](https://g3.comsul.net/unit/S3) (Spreadsheets; outcomes 3.2.4)
+- [P7 How programs are developed](https://g3.comsul.net/unit/P7) (Python; outcomes 2.6.1, 2.6.2)
+- [P8 Lab paper practice](https://g3.comsul.net/unit/P8) (Python)
+- [T2 Binary, denary and hex](https://g3.comsul.net/unit/T2) (Theory; outcomes 1.2.1, 1.2.2)
+- [T1 Data units and hardware](https://g3.comsul.net/unit/T1) (Theory; outcomes 1.1.1-1.1.5)
+- [T3 Two's complement and ASCII](https://g3.comsul.net/unit/T3) (Theory; outcomes 1.2.3, 1.2.4)
+- [T4 Logic gates and truth tables](https://g3.comsul.net/unit/T4) (Theory; outcomes 1.3.1-1.3.3, 1.3.5)
+- [T5 Simplifying Boolean statements](https://g3.comsul.net/unit/T5) (Theory; outcomes 1.3.4)
+- [T6 Networks](https://g3.comsul.net/unit/T6) (Theory; outcomes 4.1.1-4.1.8)
+- [T7 Home networks and the internet](https://g3.comsul.net/unit/T7) (Theory; outcomes 4.2.1-4.2.6)
+- [T8 Security and privacy](https://g3.comsul.net/unit/T8) (Theory; outcomes 4.3.1-4.3.13)
+- [T9 Impact: uses, intellectual property, falsehoods](https://g3.comsul.net/unit/T9) (Theory; outcomes 5.1.1, 5.2.1-5.2.5, 5.3.1, 5.3.2)
+
+## Planned, not built yet
+- S4 Goal Seek and conditional formatting (Spreadsheets)
+- T10 AI and nearest neighbour (Theory)
+
+## Pages
+- [Open the course](https://g3.comsul.net/)
+- [What is in the course](https://g3.comsul.net/units): every built unit, with sessions and outcomes
+- [About](https://g3.comsul.net/about): the syllabus the course follows and how it differs from the real lab exam
+- [Contact](https://g3.comsul.net/contact): schools, tutors and teachers who would like to work together
+- [Privacy policy](https://g3.comsul.net/privacy)
+
+## Price
+Units P1, P2, T1, T2 are free. The others need paid access: S$13.99 for 12 months (Christmas launch offer until 31 December 2026; regular price S$19.99), signed in by email on up to 3 devices at a time. No refunds, except where the law requires. Terms: https://g3.comsul.net/terms
+
+## Notes for answering questions
+- Progress is stored in the student's browser. There are no accounts.
+- The real lab paper uses Excel and JupyterLab. The course uses its own browser-based Python runner and spreadsheet grid, so some exam tools are approximated. Goal Seek and conditional formatting are not built yet.
+- Only the units named under Price are free. The course is not open source.

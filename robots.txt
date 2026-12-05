@@ -1,0 +1,6 @@
+# Search engines and AI assistants are welcome to read the public pages.
+User-agent: *
+Allow: /
+Disallow: /api/
+
+Sitemap: https://g3.comsul.net/sitemap.xml

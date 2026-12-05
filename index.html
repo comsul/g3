@@ -1,0 +1,1969 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>G3 Computing practice: Python, spreadsheets and theory (K349)</title>
+<link rel="icon" type="image/png" sizes="96x96" href="favicon.png">
+<meta property="og:image" content="https://g3.comsul.net/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="description" content="Step-by-step practice for Singapore's G3 Computing (K349, following O-Level 7155): Python, spreadsheets and theory, in short steps with hints and instant feedback. No sign-up needed.">
+<link rel="canonical" href="https://g3.comsul.net/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="G3 Computing practice"><meta property="og:title" content="G3 Computing practice: Python, spreadsheets and theory (K349)"><meta property="og:description" content="Step-by-step practice for Singapore's G3 Computing (K349, following O-Level 7155): Python, spreadsheets and theory, in short steps with hints and instant feedback. No sign-up needed."><meta property="og:url" content="https://g3.comsul.net/">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="G3 Computing practice: Python, spreadsheets and theory (K349)"><meta name="twitter:description" content="Step-by-step practice for Singapore's G3 Computing (K349, following O-Level 7155): Python, spreadsheets and theory, in short steps with hints and instant feedback. No sign-up needed.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "G3 Computing practice", "url": "https://g3.comsul.net/", "description": "A step-by-step practice course for Singapore's G3 Computing (syllabus K349, which follows O-Level Computing 7155). Covers Python, spreadsheets and theory with exercises, drills and quizzes tagged to syllabus outcomes. Python runs in the browser; progress stays in the student's own browser.", "applicationCategory": "EducationalApplication", "operatingSystem": "Any (web browser)", "inLanguage": "en-SG", "audience": {"@type": "EducationalAudience", "educationalRole": "student"}, "educationalLevel": "Secondary 3 and 4, Singapore", "about": ["G3 Computing", "Python programming", "Spreadsheets", "Computing theory"], "featureList": ["Python exercises run in the browser and are checked against tests", "Spreadsheet exercises with a formula engine", "Generated theory drills with worked answers", "Quizzes and a quick mixed quiz by syllabus outcome", "Search of course steps and the syllabus wording", "No account; progress kept in the browser, with save to file or Google Drive"], "creator": {"@type": "Organization", "name": "comsul", "url": "https://g3.comsul.net/about"}}</script>
+<meta name="copyright" content="&copy; 2026 comsul. All rights reserved.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: one step per screen, a session tab row on top, a sticky Back/Next bar at the bottom. */
+:root{
+  --bg:#f3f5f9; --surface:#ffffff; --ink:#14213d; --muted:#56627f; --line:#d8dfec;
+  --accent:#0f766e; --accent-ink:#ffffff; --accent-soft:#d9f1ee;
+  --hint:#9a5b06; --hint-soft:#fdf0d8;
+  --good:#15803d; --good-soft:#dcf3e3; --bad:#b42323; --bad-soft:#fbe3e3;
+  --term:#0f172a; --term-ink:#e2e8f0; --term-dim:#8b9ab5; --term-echo:#5eead4; --term-err:#fca5a5;
+  --display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0d1424; --surface:#151e33; --ink:#e6ebf7; --muted:#9aa7c4; --line:#27334f;
+    --accent:#2dd4bf; --accent-ink:#06201e; --accent-soft:#12302f;
+    --hint:#fbbf24; --hint-soft:#33280f;
+    --good:#4ade80; --good-soft:#12301d; --bad:#f87171; --bad-soft:#3a1717;
+    --term:#070b16; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0d1424; --surface:#151e33; --ink:#e6ebf7; --muted:#9aa7c4; --line:#27334f;
+  --accent:#2dd4bf; --accent-ink:#06201e; --accent-soft:#12302f;
+  --hint:#fbbf24; --hint-soft:#33280f;
+  --good:#4ade80; --good-soft:#12301d; --bad:#f87171; --bad-soft:#3a1717;
+  --term:#070b16; color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55}
+body{min-height:100%}
+.app{max-width:720px;margin:0 auto;padding:16px 16px 0}
+/* Back and Next stay fixed at the bottom of the screen, so they never move with the content; the page leaves room for them */
+.app:not(.browsing):not(.needname){padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+.brand{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.brand b{font-family:var(--display);font-size:1.7rem;line-height:1.1;letter-spacing:-.01em}.brand span{font-size:.8rem;color:var(--muted)}
+header.top{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 12px;margin-bottom:12px}
+h1{font-family:var(--display);font-size:1.6rem;line-height:1.15;margin:0;text-wrap:balance;letter-spacing:-.01em}
+.hello{flex:1 1 100%;font-size:.9rem;color:var(--muted)}
+.hello b{color:var(--ink);font-weight:600}
+.linkbtn{font:inherit;color:var(--muted);background:none;border:0;text-decoration:underline;cursor:pointer;padding:0;margin-left:6px}
+.app.browsing .sessions,.app.browsing .progress,.app.browsing .dots,.app.browsing nav.bottom{display:none}
+.idxbtn{margin-left:auto;display:inline-flex;align-items:center;gap:6px;font:500 .85rem var(--body);color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:99px;padding:3px 12px;cursor:pointer}
+.idxbtn+.idxbtn{margin-left:0}
+.idxbtn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.app.browsing .idxbtn{background:var(--accent-soft);border-color:var(--accent)}
+.idxtop{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.idxtop h2{margin:0}
+.idxlabel{display:block;font-weight:500;margin:10px 0 6px}
+#idxq{max-width:none}
+.idxcount{font-size:.88rem;color:var(--muted);margin:8px 0 10px!important}
+.idxlist{display:grid;gap:6px}
+.idxweek{font-family:var(--display);font-size:1.1rem;margin:14px 0 2px}
+.idxsession{font-size:.82rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.03em;margin:8px 0 2px}
+.idxrow{display:grid;gap:2px;text-align:left;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:8px 12px;cursor:pointer}
+.idxrow:hover,.idxrow:focus-visible{border-color:var(--accent);outline:none}
+.idxmeta{font:500 .72rem var(--mono);text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.idxmeta .tick{color:var(--good)}
+.idxtitle{font-weight:600}
+.idxwhere{font-size:.82rem;color:var(--muted)}
+.idxsnip{font-size:.88rem;color:var(--muted)}
+.idxsyl{display:grid;gap:3px;background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:9px;padding:8px 12px}
+.sylquote{white-space:pre-line;font-size:.9rem;line-height:1.45;color:var(--ink);margin:4px 0 2px}
+.sylquote.table{white-space:pre;overflow-x:auto;font:.76rem/1.4 var(--mono);max-height:18em}
+.idxsyl>*{min-width:0}
+.idxsyl.flash{box-shadow:0 0 0 3px var(--accent-soft)}
+.askbox{display:grid;gap:8px;margin:4px 0 6px}
+.askbox .btn{justify-self:start;text-align:left}
+.askanswer{background:var(--accent-soft);border-radius:9px;padding:10px 12px;line-height:1.5}
+.askanswer .idxnote{display:block;margin-top:6px!important}
+.idxlink.cite{font:500 .75rem var(--mono);padding:0 6px}
+.idxsyl.no{border-left-color:var(--hint,#c98a00)}
+.idxcover{font-size:.84rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center}
+.idxlink{font:inherit;font-size:.82rem;color:var(--accent);background:none;border:1px solid var(--line);border-radius:99px;padding:1px 9px;cursor:pointer}
+.idxlink:hover,.idxlink:focus-visible{border-color:var(--accent);outline:none}
+.idxnote{font-size:.8rem;color:var(--muted);margin:4px 0 0!important}
+.idxsyl mark,.idxrow mark{background:var(--hint-soft);color:var(--ink);border-radius:3px;padding:0 2px}
+.whylead{font-size:1.08rem}.whylist{padding-left:20px;margin:0 0 16px}.whylist li{margin:0 0 8px}
+.shot{margin:0 0 18px}.shot figcaption{margin:0 0 8px}.shot img{display:block;width:100%;max-width:356px;height:auto;background:#fff;border:1px solid var(--line);border-radius:12px}
+.app.needname #whywrap,.app.newhere header.top{display:none}
+.app.needname .weeks,.app.needname .sessions,.app.needname .progress,.app.needname .dots,.app.needname nav.bottom,.app.needname .hello{display:none}
+.profiles{display:grid;gap:8px;margin:0 0 18px}
+.prow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.target{margin:6px 0 8px;font-size:.92rem;color:var(--muted)}
+.review{margin-top:8px;font-size:.9rem;color:var(--muted)}
+.review .linkbtn{margin-left:0;color:var(--accent);font-weight:500}
+.returnbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 12px}
+.namefield{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px;width:100%;max-width:320px}
+.pill{font-size:.78rem;font-weight:500;padding:2px 10px;border-radius:99px;border:1px solid var(--line);color:var(--muted);background:var(--surface)}
+@property --worm{syntax:"<angle>";inherits:false;initial-value:0deg}
+/* while Python loads: a bright segment ("worm") runs round the pill's border */
+.pill.loading{position:relative;color:var(--accent);font-weight:600;border-color:var(--accent-soft);padding:4px 12px}
+.pill.loading::after{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:2px;pointer-events:none;
+  background:conic-gradient(from var(--worm),transparent 0deg 220deg,var(--accent) 320deg,transparent 360deg);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
+  mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;
+  animation:worm 1.1s linear infinite}
+@keyframes worm{to{--worm:360deg}}
+@keyframes breathe{50%{opacity:.45}}
+.waiting{color:var(--accent);font-weight:500;animation:breathe 1.4s ease-in-out infinite}
+.term .waiting{color:var(--term-echo)}
+.pill.ok{color:var(--good);border-color:var(--good)}
+.pill.bad{color:var(--bad);border-color:var(--bad)}
+.sessions{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin:0 -16px;padding-inline:16px;scrollbar-width:thin}
+.sessions button{flex:0 0 auto;font:inherit;font-size:.9rem;font-weight:500;color:var(--muted);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 12px;cursor:pointer;white-space:nowrap}
+.sessions button[aria-current="true"]{color:var(--accent-ink);background:var(--accent);border-color:var(--accent)}
+.sessions .n{font-family:var(--mono);margin-right:6px;opacity:.8}
+.progress{display:flex;align-items:center;gap:10px;margin:12px 0 6px;font-size:.85rem;color:var(--muted)}
+.bar{flex:1;height:6px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar>i{display:block;height:100%;background:var(--accent);width:0;transition:width .25s}
+.dots{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 14px}
+.dots button{width:28px;height:28px;border-radius:50%;border:1.5px solid var(--line);background:var(--surface);color:var(--muted);font:500 .75rem var(--mono);cursor:pointer;padding:0}
+.dots button.done{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.dots button.opt{border-style:dashed}
+.dots button[aria-current="step"]{outline:2px solid var(--accent);outline-offset:2px}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 16px 20px;margin-bottom:16px}
+.eyebrow{font:500 .78rem var(--mono);color:var(--muted);margin:0 0 6px;text-transform:uppercase;letter-spacing:.04em}
+h2{font-family:var(--display);font-size:1.35rem;line-height:1.2;margin:0 0 10px;text-wrap:balance}
+.step p{margin:0 0 12px;max-width:65ch}
+.step ul,.step ol{margin:0 0 12px;padding-left:1.25rem;max-width:65ch}
+code{font-family:var(--mono);font-size:.88em;background:var(--accent-soft);color:var(--ink);padding:1px 5px;border-radius:5px}
+table.ref{border-collapse:collapse;width:100%;margin:4px 0 14px;font-size:.92rem}
+table.sheet{border-collapse:collapse;font-size:.85rem;margin:6px 0 2px;background:var(--surface)}
+table.sheet th,table.sheet td{border:1px solid var(--line);padding:3px 5px;min-width:34px;height:26px;white-space:nowrap}
+table.sheet th{background:var(--bg);color:var(--muted);font-weight:500;text-align:center}
+table.sheet td.num{text-align:right}
+table.sheet td.fill{box-shadow:inset 0 0 0 1px var(--muted)}
+table.sheet td.mine.ok{background:var(--good-soft)} table.sheet td.mine.no{background:var(--bad-soft)}
+input.formula{font-family:ui-monospace,Menlo,Consolas,monospace;font-variant-ligatures:none}
+.tablewrap{overflow-x:auto}
+table.ref th,table.ref td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;white-space:nowrap}
+table.ref th{font-weight:600;color:var(--muted)}
+table.ref.cmp td{white-space:normal}
+table.ref.cmp th[colspan]{color:var(--ink);font-size:1rem}
+/* logic gates (T4): a bar over a Boolean term (nested bars stack), circuit diagrams, truth tables */
+.ob{display:inline-block;border-top:1.5px solid currentColor;padding-top:1px;line-height:1.15}
+.circ{display:block;margin:8px 0;overflow-x:auto} svg.logic{display:block;max-width:100%;height:auto}
+.circ.inline,.circ.inline svg.logic{display:inline-block;vertical-align:middle;margin:0}
+table.ref.tt{width:auto;font-family:var(--mono)} table.ref.tt th,table.ref.tt td{text-align:center;padding:4px 12px}
+table.ref.tt td.tt-a,table.ref.tt td.tt-q{font-weight:700;color:var(--accent);border-left:2px solid var(--line)}
+table.ref.tt td.tt-w{color:var(--muted)}
+table.ref.tt td.tt-q{padding:2px 6px}
+.ttb{font:inherit;font-weight:700;width:2.4em;height:2em;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.gate{display:flex;flex-wrap:wrap;gap:4px 20px;align-items:center;margin:6px 0 10px}
+.gate p{margin:0 0 6px}
+.filebox{margin:8px 0 12px;border:1px solid var(--line);border-radius:8px;overflow:hidden;max-width:420px}
+.filebox .filename{font-family:var(--mono);font-size:.8rem;background:var(--accent-soft);padding:3px 10px}
+.filebox pre{margin:0;padding:6px 10px;font-family:var(--mono);font-size:.9rem;background:var(--bg);white-space:pre-wrap}
+.fileout{margin-top:10px;border-top:1px dashed var(--term-dim);padding-top:6px}
+.fileout .filename{color:var(--term-dim);font-size:.85rem} .fileout pre{margin:4px 0 0;white-space:pre-wrap}
+.ttb.set{background:var(--accent-soft);border-color:var(--accent)}
+.note{background:var(--hint-soft);border-left:3px solid var(--hint);padding:8px 12px;border-radius:6px;margin:0 0 12px;font-size:.93rem}
+.cell{margin:6px 0 4px}
+textarea.code{display:block;width:100%;font:400 .94rem/1.5 var(--mono);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;resize:vertical;white-space:pre;overflow:auto;tab-size:4}
+.editor{display:flex;align-items:stretch;background:var(--bg);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.editor:focus-within{outline:2px solid var(--accent);outline-offset:1px}
+.editor textarea.code{border:0;border-radius:0;background:transparent;flex:1;min-width:0;padding-left:10px}
+.editor textarea.code:focus{outline:none}
+.gutter{flex:0 0 auto;min-width:2.4em;padding:10px 8px;overflow:hidden;font:400 .94rem/1.5 var(--mono);color:var(--muted);text-align:right;user-select:none;border-right:1px solid var(--line);background:var(--surface)}
+.gutter span{display:block}
+.gutter span.bad{color:var(--bad);font-weight:600;background:var(--bad-soft);border-radius:4px;margin:0 -4px;padding:0 4px}
+pre.numbered{counter-reset:ln}
+pre.numbered .ln{counter-increment:ln}
+pre.numbered .ln::before{content:counter(ln);display:inline-block;min-width:1.4em;margin-right:1em;text-align:right;color:var(--muted);opacity:.8;user-select:none;-webkit-user-select:none}
+.term pre.numbered .ln::before{color:var(--term-dim)}
+textarea.code:focus,input[type=text]:focus{outline:2px solid var(--accent);outline-offset:1px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.btn{font:500 .92rem var(--body);border-radius:9px;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:8px 14px;cursor:pointer;min-height:40px}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.ghost{color:var(--muted)}
+.btn:disabled{opacity:.5;cursor:default}
+.btn:focus-visible,.sessions button:focus-visible,.dots button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.term{background:var(--term);color:var(--term-ink);border-radius:10px;padding:10px 12px;font:400 .9rem/1.5 var(--mono);margin-top:6px;overflow-x:auto}
+.term .out{white-space:pre-wrap}
+.term .p{color:var(--term-dim);white-space:pre-wrap}
+.term .e{color:var(--term-echo);white-space:pre-wrap}
+.term .err{color:var(--term-err);margin-top:6px;white-space:pre-wrap}
+.term .tip{color:var(--term-dim);margin-top:2px;white-space:pre-wrap}
+.term .empty{color:var(--term-dim)}
+.ask{display:flex;gap:8px;margin-top:8px;align-items:center;flex-wrap:wrap}
+.ask label{color:var(--term-dim);flex:1 1 100%}
+.ask input{flex:1 1 140px;min-width:0;font:inherit;color:var(--term-ink);background:transparent;border:1px solid var(--term-dim);border-radius:7px;padding:6px 8px}
+.ask button{font:500 .88rem var(--body);background:var(--term-echo);color:#06201e;border:0;border-radius:7px;padding:7px 14px;cursor:pointer}
+.results{margin-top:10px;display:grid;gap:6px}
+.res{border:1px solid var(--line);border-radius:9px;padding:8px 10px;font-size:.9rem}
+.res b{font-weight:600}
+.res .tag{font:500 .72rem var(--mono);padding:1px 7px;border-radius:99px;margin-right:8px;text-transform:uppercase}
+.res.pass .tag{background:var(--good-soft);color:var(--good)}
+.res.fail{border-color:var(--bad)}
+.res.fail .tag{background:var(--bad-soft);color:var(--bad)}
+.res .got{display:block;margin-top:4px;color:var(--muted);font-family:var(--mono);font-size:.82rem;white-space:pre-wrap}
+.banner{margin-top:10px;padding:10px 12px;border-radius:9px;font-weight:500}
+.banner.good{background:var(--good-soft);color:var(--good)}
+.hintbox{margin-top:8px;display:grid;gap:6px}
+.hintbox div{background:var(--hint-soft);border-left:3px solid var(--hint);border-radius:6px;padding:8px 12px;font-size:.93rem}
+.answer{margin-top:8px}
+.answer pre{margin:6px 0 0;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:400 .9rem/1.5 var(--mono);overflow-x:auto}
+.fields{display:grid;gap:10px;margin:8px 0}
+.field{display:grid;gap:4px}
+.field label{font-family:var(--mono);font-size:.9rem}
+.field input[type=text]{font:inherit;font-family:var(--mono);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;width:100%;max-width:240px}
+.field.ok input{border-color:var(--good)} .field.no input{border-color:var(--bad)}
+.field small{color:var(--muted)}
+.choices{display:grid;gap:8px;margin:8px 0}
+.choices label{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:9px;padding:10px 12px;cursor:pointer;font-family:var(--mono)}
+.choices input{accent-color:var(--accent);width:18px;height:18px}
+.checks{display:grid;gap:8px;margin:8px 0}
+.checks label{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+.checks input{accent-color:var(--accent);width:18px;height:18px;margin-top:3px}
+.weeks{display:flex;gap:6px;margin:0 0 10px;flex-wrap:wrap}
+#title{font-size:1.3rem}
+#title .unitid{font:600 .62em var(--mono);color:var(--muted);margin-right:.5em;vertical-align:.12em}
+.idxrow.planned{opacity:.55;cursor:default}
+.quizform fieldset{border:0;padding:0;margin:0 0 12px}
+.quizform legend{font-weight:500;margin:0 0 6px}
+.quizunits{margin-left:28px}
+.pricetag{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;background:var(--surface);border-radius:10px;padding:14px 10px;margin:6px 0 8px}
+.pricebadge{background:var(--hint-soft);color:var(--hint);border:1px solid #e9c98a;border-radius:99px;padding:2px 12px;font-weight:600;font-size:.9rem}
+.pricenow b{font:700 2.6rem/1.1 var(--display)}.pricenow s{font-size:1.3rem;color:var(--muted);margin-left:8px}.pricewhat{font-weight:600}.priceuntil{font-size:.88rem;color:var(--muted)}
+.botslot{margin-bottom:10px}.botslot .idxnote{margin:0 0 6px}
+.payqr{display:block;width:100%;max-width:280px;margin:12px 0;border:1px solid var(--line);border-radius:8px;cursor:pointer}.paysteps{padding-left:20px;font-size:.92rem}
+.signform .field,.signform .btn{margin-bottom:10px}
+.paybanner{background:var(--hint-soft);border:1px solid #e9c98a;border-radius:10px;padding:10px 12px;margin:10px 0;font-size:.92rem}.paybanner b{color:var(--hint)}
+.hello.hasbuy:not([hidden]){display:flex;align-items:center;flex-wrap:wrap;gap:4px 0}.hello.hasbuy b{margin:0 10px 0 .3em}
+.hello .buynav{margin-left:auto;padding:6px 14px;min-height:0;font-size:.85rem;border-radius:99px}
+.buybox{border:2px solid var(--accent);background:var(--accent-soft);border-radius:12px;padding:4px 14px 14px;margin:12px 0 20px}.buybox h3{margin:10px 0 6px;font-size:1.15rem}.buybox .buyprice{font-size:1.1rem}.buybox .signform .btn.primary{width:100%;font-size:1.05rem}.buybox .namefield{background:var(--surface)}
+.buycta{display:block;margin-top:8px}
+.paywall-outline h4{margin:12px 0 4px;font-size:.95rem}.paywall-outline ul{margin:0;padding-left:20px;color:var(--muted);font-size:.9rem}.idxrow.paidrow .idxmeta b{color:var(--hint)}.chip.paid{border-color:#e9c98a;color:var(--hint);background:var(--hint-soft)}
+.helptip{position:relative;display:inline-block;vertical-align:middle;margin-left:8px}
+.helpbtn{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;border:1.5px solid var(--muted);background:var(--surface);color:var(--muted);font:600 .8rem var(--body);line-height:1;padding:0;cursor:pointer}
+.helpbtn:hover,.helpbtn:focus-visible,.helptip.open .helpbtn{border-color:var(--accent);color:var(--accent);outline:none}
+.helptext{display:none;font-weight:400;white-space:normal;position:absolute;z-index:20;left:0;bottom:calc(100% + 8px);width:min(260px,calc(100vw - 32px));background:var(--ink);color:#fff;border-radius:10px;padding:9px 11px;font-size:.84rem;line-height:1.45;text-align:left;box-shadow:0 6px 18px rgba(20,33,61,.25)}
+.helptip.open .helptext{display:block}
+@media (hover:hover){.helptip:hover .helptext,.btn:focus-visible .helptext{display:block}}
+.quizshort{margin-left:28px}.quizshort .btn{padding:4px 12px;font-size:.85rem}
+.quiztime{font-family:var(--mono)}
+.quizout{display:grid;gap:6px;margin:0 0 8px}
+.quizrow{display:grid;grid-template-columns:3.2em 1fr;gap:4px 10px;align-items:baseline;border:1px solid var(--line);border-radius:9px;padding:8px 10px;font-size:.92rem}
+.quizrow>*{min-width:0}
+.quizrow .review{grid-column:2}
+.quizrow.ok{opacity:.75}
+.topicrow{grid-template-columns:3.2em 1fr auto}
+.qtopic{color:var(--ink,inherit);font-weight:600}
+.quizscore{font:600 .9rem var(--mono);font-variant-numeric:tabular-nums}
+.quizrow .oid{font:500 .8rem var(--mono);color:var(--muted)}
+.res .idxmeta{display:block;margin-top:4px}
+.hello .linkbtn+.linkbtn{margin-left:10px}
+.actrow{display:grid;grid-template-columns:7.5em 1fr;gap:10px;padding:6px 0;border-bottom:1px solid var(--line);font-size:.9rem}
+.actrow>*{min-width:0}
+.actday{color:var(--muted);font-variant-numeric:tabular-nums}
+.covrow{display:grid;grid-template-columns:3.6em 1fr;gap:2px 10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:.9rem}
+.covrow>*{min-width:0}
+.covrow .oid{font:500 .8rem var(--mono);color:var(--muted);padding-top:2px}
+.covrow:not(.yes) .covsum{color:var(--muted)}
+.covrow .chips,.covrow .covtick{grid-column:2}
+.chips{display:flex;flex-wrap:wrap;gap:4px}
+.chip{font-size:.75rem;border:1px solid var(--line);border-radius:99px;padding:0 8px;color:var(--muted)}
+.chip.good{border-color:var(--good);color:var(--good)}
+.chip.warn{border-color:var(--bad);color:var(--bad)}
+.covtick{display:flex;gap:6px;align-items:center;font-size:.8rem;color:var(--muted);cursor:pointer}
+.covtick input{accent-color:var(--accent)}
+select.namefield{appearance:auto}
+.qtext{margin:0 0 8px;max-width:65ch}
+pre.snip{margin:6px 0 0;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font:400 .88rem/1.5 var(--mono);overflow-x:auto}
+svg.flow{width:100%;max-width:380px;height:auto;display:block;margin:8px auto}
+svg.flow .shape{fill:var(--surface);stroke:var(--ink);stroke-width:1.5}
+svg.flow text{fill:var(--ink);font:500 12.5px var(--mono);text-anchor:middle;dominant-baseline:middle}
+svg.flow .lbl{fill:var(--muted);font-size:11px}
+svg.flow .arrow{stroke:var(--ink);stroke-width:1.5;fill:none}
+nav.bottom{position:fixed;left:0;right:0;bottom:0;z-index:10;background:var(--bg);border-top:1px solid var(--line);margin:0;padding:10px max(16px,calc((100% - 688px)/2)) calc(10px + env(safe-area-inset-bottom));display:flex;gap:10px;justify-content:space-between;align-items:center}
+nav.bottom .btn{min-width:96px}
+.foot{font-size:.8rem;color:var(--muted);padding:14px 0 90px}
+.foot a{color:var(--muted)}
+.foot button{font:inherit;color:var(--muted);background:none;border:0;text-decoration:underline;cursor:pointer;padding:0}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.pill.loading{border-color:var(--accent)}}
+</style>
+</head>
+<body>
+<noscript><div style="max-width:42rem;margin:24px auto;padding:0 16px;font:16px/1.6 system-ui,sans-serif"><h1>G3 Computing practice</h1><p>Step-by-step practice for Singapore's G3 Computing (K349, which follows O-Level 7155): Python, spreadsheets and theory. The course needs JavaScript to run. See <a href="units">what is in the course</a>, <a href="about">about</a>, or <a href="contact">contact us</a>.</p></div></noscript>
+<div class="app">
+  <div class="brand"><b>G3 Computing practice</b><span>Step-by-step practice for Singapore's G3 Computing</span></div>
+  <header class="top">
+    <h1 id="title">Python</h1>
+    <span id="pystatus" class="pill loading" role="status">Starting Python&hellip;</span>
+    <span class="hello" id="hello" hidden>Hi, <b id="uname"></b><button class="linkbtn" id="rename" type="button">Profiles</button></span>
+  </header>
+  <nav class="weeks" id="weeks" aria-label="Course and index"></nav>
+  <div class="sessions" id="sessions" role="tablist" aria-label="Sessions"></div>
+  <div class="progress"><span id="ptext"></span><div class="bar"><i id="pbar"></i></div></div>
+  <div class="dots" id="dots" aria-label="Steps in this session"></div>
+  <main id="stage"></main>
+  <nav class="bottom">
+    <button class="btn" id="back">Back</button>
+    <button class="btn primary" id="next">Next</button>
+  </nav>
+  <div class="foot">Names, code and progress are saved in this browser only. <button id="reset" type="button">Reset progress</button><br><a href="units.html">Units</a> &middot; <a href="about.html">About</a> &middot; <a href="contact.html">Contact</a> &middot; <a href="privacy.html">Privacy</a> &middot; <a href="terms.html">Terms</a><br>&copy; 2026 comsul. All rights reserved.</div>
+</div>
+<script src="content/config.js"></script>
+<script src="content/paywall-config.js"></script>
+<script src="content/helpers.js"></script>
+<script src="content/syllabus.js"></script>
+<script src="content/syllabus_text.js"></script>
+<script src="content/sheet.js"></script>
+<script src="content/course.js"></script>
+<script src="content/paywall.js"></script>
+<script src="content/P1.js"></script>
+<script src="content/P2.js"></script>
+<script src="content/T2.js"></script>
+<script src="content/T1.js"></script>
+<script>
+const RUNNER = String.raw`
+import sys, json, io
+
+class _NeedInput(BaseException):
+    pass
+
+def _run(code, inputs_json, watch_json, files_json="{}"):
+    inputs = json.loads(inputs_json)
+    watch = json.loads(watch_json)
+    # Text files live in this dict, not on disk: the run starts with the files given and the
+    # result reports every file afterwards, so a check can see what was written.
+    files = json.loads(files_json)
+    events = []
+    pos = [0]
+    need = [None]
+    count = [0]
+
+    class W:
+        def write(self, s):
+            if s:
+                events.append(["out", s])
+                if len(events) > 4000:
+                    raise TimeoutError("The program printed too much. Check for a loop that never ends.")
+            return len(s)
+        def flush(self):
+            pass
+
+    def fake_input(prompt=""):
+        prompt = str(prompt)
+        events.append(["prompt", prompt])
+        if pos[0] < len(inputs):
+            v = inputs[pos[0]]
+            pos[0] += 1
+            events.append(["echo", v + "\n"])
+            return v
+        need[0] = prompt
+        raise _NeedInput()
+
+    class VFile:
+        def __init__(self, name, mode):
+            self.name, self.mode, self.closed, self.pos = name, mode[0], False, 0
+            if self.mode == "r" and name not in files:
+                raise FileNotFoundError(2, "No such file or directory", name)
+            if self.mode == "w":
+                files[name] = ""
+            if self.mode == "a":
+                files.setdefault(name, "")
+        def _can(self, how):
+            if self.closed:
+                raise ValueError("I/O operation on closed file.")
+            if (how == "r") != (self.mode == "r"):
+                raise io.UnsupportedOperation("not readable" if how == "r" else "not writable")
+        def read(self, n=-1):
+            self._can("r")
+            data = files[self.name]
+            end = len(data) if n is None or n < 0 else min(len(data), self.pos + n)
+            out = data[self.pos:end]
+            self.pos = end
+            return out
+        def readline(self):
+            self._can("r")
+            data = files[self.name]
+            end = data.find("\n", self.pos)
+            end = len(data) if end < 0 else end + 1
+            out = data[self.pos:end]
+            self.pos = end
+            return out
+        def readlines(self):
+            lines = []
+            line = self.readline()
+            while line:
+                lines.append(line)
+                line = self.readline()
+            return lines
+        def write(self, s):
+            self._can("w")
+            if not isinstance(s, str):
+                raise TypeError("write() argument must be str, not " + type(s).__name__)
+            files[self.name] += s
+            return len(s)
+        def close(self):
+            self.closed = True
+        def __iter__(self):
+            return iter(self.readlines())
+        def __enter__(self):
+            return self
+        def __exit__(self, *a):
+            self.close()
+
+    def fake_open(name, mode="r", *args, **kwargs):
+        m = mode.replace("t", "")
+        if m not in ("r", "w", "a"):
+            raise ValueError("This practice runner opens text files with \"r\", \"w\" or \"a\" only.")
+        return VFile(str(name), m)
+
+    def tracer(frame, event, arg):
+        if frame.f_code.co_filename != "<student>":
+            return None
+        def local(frame, event, arg):
+            if event == "line":
+                count[0] += 1
+                if count[0] > 200000:
+                    raise TimeoutError("The program ran for too long. Check for a loop that never ends.")
+            return local
+        return local
+
+    g = {"__name__": "__main__", "input": fake_input, "open": fake_open}
+    old = sys.stdout
+    sys.stdout = W()
+    err = None
+    try:
+        compiled = compile(code, "<student>", "exec")
+        sys.settrace(tracer)
+        exec(compiled, g)
+    except _NeedInput:
+        pass
+    except SystemExit:
+        pass
+    except SyntaxError as e:
+        err = {"type": type(e).__name__, "msg": str(e.msg), "line": e.lineno}
+    except BaseException as e:
+        line = None
+        tb = e.__traceback__
+        while tb is not None:
+            if tb.tb_frame.f_code.co_filename == "<student>":
+                line = tb.tb_lineno
+            tb = tb.tb_next
+        err = {"type": type(e).__name__, "msg": str(e), "line": line}
+    finally:
+        sys.settrace(None)
+        sys.stdout = old
+    vals = {}
+    for k in watch:
+        if k in g:
+            vals[k] = repr(g[k])
+    return json.dumps({"events": events, "need": need[0], "err": err, "vals": vals, "files": files})
+`;
+(function(){
+"use strict";
+const $=(s,r=document)=>r.querySelector(s);
+const el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e;};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const {low}=G3;
+
+/* ---------- profiles: several learners can share one browser ----------
+   g3-profiles = {current, list:[{id, name, unit, pathway, term}]}; each profile's progress in a
+   unit is in g3-u-<unit>@<id> (g3-u-P1@p...). Anyone using the same browser can open any profile:
+   this keeps people's progress apart, it is not a login. */
+const PROFILES_KEY="g3-profiles";
+const ls={get(k){try{return localStorage.getItem(k);}catch(e){return null;}},
+  set(k,v){try{localStorage.setItem(k,v);}catch(e){}},
+  del(k){try{localStorage.removeItem(k);}catch(e){}},
+  keys(){try{return Object.keys(localStorage);}catch(e){return [];}}};
+const newId=()=>"p"+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const unitKey=(u,id)=>`g3-u-${u}@${id}`;
+const cleanName=v=>String(v).trim().replace(/\s+/g," ").slice(0,40);
+let profiles=null;try{profiles=JSON.parse(ls.get(PROFILES_KEY));}catch(e){}
+if(!profiles||!Array.isArray(profiles.list)){
+  // One-off move of single-learner data into a first profile: g3-name, g3-week, g3-py-wN and
+  // the prototype's <name>-py-wN keys (g3-py-wN wins when both exist).
+  profiles={current:null,list:[]};
+  const old=ls.keys().filter(k=>/^[a-z0-9]+-py-w\d+$/.test(k)).sort((a,b)=>(a.startsWith("g3-")?1:0)-(b.startsWith("g3-")?1:0));
+  const name=cleanName(ls.get("g3-name")||"");
+  if(name||old.length){
+    const p={id:newId(),name,unit:"P"+(parseInt(ls.get("g3-week"),10)||1)};
+    old.forEach(k=>{ls.set(unitKey("P"+k.match(/-py-w(\d+)$/)[1],p.id),ls.get(k));ls.del(k);});
+    profiles.list.push(p);profiles.current=p.id;
+  }
+  ls.del("g3-name");ls.del("g3-week");
+  ls.set(PROFILES_KEY,JSON.stringify(profiles));
+}
+const saveProfiles=()=>ls.set(PROFILES_KEY,JSON.stringify(profiles));
+// Weeks became units: week N is unit PN. Move g3-py-wN@<id> to g3-u-PN@<id>, and week to unit.
+const fromWeekKey=k=>{const m=k.match(/^g3-py-w(\d+)@(p[a-z0-9]+)$/);return m?unitKey("P"+m[1],m[2]):null;};
+ls.keys().forEach(k=>{const nk=fromWeekKey(k);if(!nk)return;if(ls.get(nk)==null)ls.set(nk,ls.get(k));ls.del(k);});
+if(profiles.list.some(p=>"week" in p)){profiles.list.forEach(p=>{if(!p.unit)p.unit="P"+(parseInt(p.week,10)||1);delete p.week;});saveProfiles();}
+const me=profiles.list.find(p=>p.id===profiles.current)||null;
+
+/* ---------- which unit ----------
+   content/course.js lists every unit (G3.catalogue) and each school's order by term
+   (G3.pathways); a unit's content file pushes {id, sessions} into G3.units once it is built.
+   The profile's pathway sets the order, so Next at the end of a unit goes to the next built one. */
+const CAT=Object.fromEntries(G3.catalogue.map(u=>[u.id,u]));
+const BUILT=Object.fromEntries(G3.units.map(u=>[u.id,u]));
+const PATHWAY=G3.pathways[(me&&me.pathway)||"default"]||G3.pathways.default;
+const ORDER=PATHWAY.terms.flatMap(t=>t.units);
+const UNITS=ORDER.filter(id=>BUILT[id]).map(id=>Object.assign({},CAT[id],BUILT[id]));
+const QS=new URLSearchParams(location.search);
+const askedUnit=QS.get("u")||(QS.get("w")?"P"+QS.get("w"):null);  // ?w=N: links from when units were weeks
+// The current unit. openUnit() changes it without reloading the page, so Python stays running.
+let UNIT,NEXT_ID,NEXT_UNIT,SESSIONS;
+let keepTitle=!askedUnit;  // the home address keeps its own title (search engines read it) until a unit is chosen
+function useUnit(u){
+  UNIT=u;SESSIONS=u.sessions;
+  NEXT_ID=ORDER.slice(ORDER.indexOf(u.id)+1).find(id=>BUILT[id]||G3.paywall.locked(id));
+  NEXT_UNIT=NEXT_ID?(BUILT[NEXT_ID]?UNITS.find(x=>x.id===NEXT_ID):{id:NEXT_ID,short:CAT[NEXT_ID].short,locked:true}):null;
+  if(me&&me.unit!==u.id){me.unit=u.id;saveProfiles();}
+  if(!keepTitle)document.title=`${u.title} (${u.id}) · G3 Computing practice`;
+  keepTitle=false;
+  $("#title").innerHTML=`<span class="unitid">${esc(u.id)}</span>${esc(u.title)}`;
+}
+useUnit(UNITS.find(u=>u.id===askedUnit)||(me&&UNITS.find(u=>u.id===me.unit))||UNITS[0]);
+const termOf=id=>PATHWAY.terms.findIndex(t=>t.units.includes(id));
+
+/* ---------- every step in every unit, by id (for refresher links) ---------- */
+const STEP_INDEX={};
+UNITS.forEach(u=>u.sessions.forEach((se,si)=>se.steps.forEach((st,i)=>{STEP_INDEX[st.id]={u:u.id,s:si,i,title:st.title};})));
+
+/* ---------- this profile's progress in this unit ---------- */
+let store,STORE_KEY;
+// store.when[stepId] is the local date (YYYY-MM-DD) a step was first done, for the Progress view.
+// Steps done before dates were kept get null.
+function loadStore(){
+  store={done:{},when:{},code:{},pos:{s:0,i:0},fields:{}};STORE_KEY=me?unitKey(UNIT.id,me.id):null;
+  if(STORE_KEY){try{const raw=ls.get(STORE_KEY);if(raw){const o=JSON.parse(raw);store=Object.assign(store,o);if(!o.when)Object.keys(store.done).forEach(id=>{store.when[id]=null;});}}catch(e){}}
+}
+loadStore();
+const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;};
+function save(){if(!STORE_KEY)return;store.when=store.when||{};Object.keys(store.done).forEach(id=>{if(!(id in store.when))store.when[id]=today();});ls.set(STORE_KEY,JSON.stringify(store));}
+
+/* ---------- python engine ----------
+   Pyodide runs in a Web Worker, so loading it (seconds on a phone) and running a student's
+   program never freeze the page. The worker is built from a Blob, so this still works
+   when the file is opened directly. */
+const PYODIDE_URL="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/";
+let pyReady=false,pyFailed=false,worker=null,seq=0;const pending=new Map();
+function pyStatus(cls,text){const st=$("#pystatus");st.className="pill "+cls;st.textContent=text;}
+pyStatus("loading","Starting Python…");
+const ready=new Promise(resolve=>{
+  const fail=()=>{if(pyReady||pyFailed)return;pyFailed=true;pyStatus("bad","Python unavailable");resolve(false);};
+  try{
+    const src=`importScripts(${JSON.stringify(PYODIDE_URL+"pyodide.js")});
+const boot=loadPyodide({indexURL:${JSON.stringify(PYODIDE_URL)}}).then(py=>{py.runPython(${JSON.stringify(RUNNER)});return py;});
+boot.then(()=>postMessage({ready:true}),e=>postMessage({ready:false,error:String(e)}));
+onmessage=async e=>{const m=e.data;try{const py=await boot;postMessage({id:m.id,out:py.globals.get("_run")(m.code,m.inputs,m.watch,m.files||"{}")});}catch(err){postMessage({id:m.id,error:String(err)});}};`;
+    worker=new Worker(URL.createObjectURL(new Blob([src],{type:"text/javascript"})));
+    worker.onmessage=e=>{const m=e.data;
+      if("ready" in m){if(!m.ready)return fail();pyReady=true;pyStatus("ok","Python ready");resolve(true);return;}
+      const done=pending.get(m.id);if(done){pending.delete(m.id);done(m);}};
+    worker.onerror=fail;
+  }catch(e){fail();}
+});
+// files: {name: text} the program starts with; the result's files are all of them afterwards.
+async function runPy(code,inputs,watch,files){
+  if(!(await ready))return null;
+  const m=await new Promise(done=>{const id=++seq;pending.set(id,done);
+    worker.postMessage({id,code,inputs:JSON.stringify(inputs),watch:JSON.stringify(watch||[]),files:JSON.stringify(files||{})});});
+  return m.error?null:JSON.parse(m.out);
+}
+const WAITING=`<div class="waiting">Python is still starting up. Your code will run as soon as it is ready…</div>`;
+function plainOf(r){return r.events.filter(e=>e[0]==="out").map(e=>e[1]).join("");}
+function friendly(err){
+  let tip="";
+  if(/concatenate str|unsupported operand|can't multiply/.test(err.msg))tip="A value typed with input() is text. Convert it with int() or float() before using it in a calculation.";
+  else if(err.type==="NameError")tip="That name has not been given a value yet. Check the spelling and that it is set before this line.";
+  else if(err.type==="IndentationError")tip="Check the spaces at the start of the line. Code inside an if or else is indented by four spaces.";
+  else if(err.type==="SyntaxError")tip="Python could not read this line. Look for a missing comma, colon, quote or bracket.";
+  else if(err.type==="IndexError")tip="That position does not exist. Positions start at 0, so the last one is len() - 1, or -1 for short.";
+  else if(err.type==="FileNotFoundError")tip="There is no file with that name here. Check the spelling, including .txt, and that it is in quotes.";
+  else if(err.type==="UnsupportedOperation")tip="A file opened with \"r\" can only be read, and one opened with \"w\" or \"a\" can only be written.";
+  else if(err.type==="ValueError"&&/closed file/.test(err.msg))tip="The file was closed before this line. Close it after you have finished reading or writing.";
+  else if(err.type==="ValueError")tip="int() or float() could not read what was typed. Check the input is a number.";
+  return {head:`${err.type}${err.line?" on line "+err.line:""}: ${err.msg}`,tip};
+}
+
+/* ---------- app state ---------- */
+const savedPos=()=>({s:Math.min(store.pos.s||0,SESSIONS.length-1),i:store.pos.i||0});
+let cur=savedPos();
+const atStep=STEP_INDEX[new URLSearchParams(location.search).get("at")];
+if(atStep&&atStep.u===UNIT.id){cur={s:atStep.s,i:atStep.i};store.pos=cur;save();}
+const stage=$("#stage");
+const stepsOf=s=>SESSIONS[s].steps;
+function step(){return stepsOf(cur.s)[cur.i]||stepsOf(cur.s)[0];}
+/* Browser history: every step, the index and the profiles page get their own entry, so the
+   browser's Back button moves through the app. The URL names the step (?u=P1&at=id); the index,
+   course and profiles views keep the URL of the step under them and are told apart by
+   history.state.v. Changing unit stays on the same page; Back reads the unit from the URL. */
+const stepUrl=()=>`?u=${UNIT.id}&at=${encodeURIComponent(step().id)}`;
+const viewIs=v=>!!(history.state&&history.state.v===v);
+function pushStep(){const id=step().id;if(!(viewIs("step")&&history.state.id===id))history.pushState({v:"step",id},"",stepUrl());}
+// One view at a time: opening another (Contents, Quiz, Index...) takes the open one's place, so one Close
+// returns to the step. Only a past quiz opens on top of the list it came from. d counts the entries
+// above the step, for Close.
+const OVERLAYS=["index","profiles","course","quiz","progress","pastquiz","why"];
+const overlayNow=()=>history.state&&OVERLAYS.includes(history.state.v)?history.state:null;
+function pushOverlay(v,extra){const now=overlayNow(),d=now?now.d||1:0,onTop=!now||(v==="pastquiz"&&now.v!=="pastquiz");
+  const st={v,...extra,d:onTop?d+1:d};if(onTop)history.pushState(st,"");else history.replaceState(st,"");}
+function leaveOverlay(){const now=overlayNow();if(!now){$(".app").classList.remove("browsing","needname");render();}
+  else history.go(now.v==="pastquiz"?-1:-(now.d||1));}
+function go(s,i,push=true){cur={s,i};store.pos={s,i};save();render();window.scrollTo({top:0});if(push)pushStep();}
+function setUnit(id){const u=UNITS.find(x=>x.id===id);if(!u||u===UNIT)return;useUnit(u);loadStore();cur=savedPos();}
+// Another unit: at the step with id "at", or where this profile left off.
+function openUnit(id,at){
+  setUnit(id);$(".app").classList.remove("browsing","needname");
+  const t=at&&STEP_INDEX[at];if(t&&t.u===UNIT.id)go(t.s,t.i);else go(cur.s,cur.i);
+}
+
+/* ---------- cell (editor + terminal + checks) ---------- */
+function buildCell(st,opts){
+  const id=st.id;
+  const cell=el("div","cell");
+  const ta=el("textarea","code");
+  ta.spellcheck=false;ta.setAttribute("autocapitalize","off");ta.setAttribute("autocomplete","off");ta.setAttribute("autocorrect","off");ta.setAttribute("wrap","off");
+  ta.setAttribute("aria-label","Python code editor");
+  const starter=opts.starter;
+  ta.value=store.code[id]!=null?store.code[id]:starter;
+  ta.rows=Math.max(5,ta.value.split("\n").length+1);
+  ta.addEventListener("input",()=>{store.code[id]=ta.value;save();});
+  ta.addEventListener("keydown",e=>{if(e.key==="Tab"){e.preventDefault();const s=ta.selectionStart;ta.value=ta.value.slice(0,s)+"    "+ta.value.slice(ta.selectionEnd);ta.selectionStart=ta.selectionEnd=s+4;store.code[id]=ta.value;save();drawGutter();}});
+  // line-number gutter, kept in step with the textarea (wrap is off, so one line = one row)
+  const editor=el("div","editor");const gutter=el("div","gutter");gutter.setAttribute("aria-hidden","true");
+  let badLine=null;
+  const drawGutter=()=>{const n=ta.value.split("\n").length;let h="";for(let k=1;k<=n;k++)h+=`<span${k===badLine?' class="bad"':""}>${k}</span>`;gutter.innerHTML=h;gutter.scrollTop=ta.scrollTop;};
+  ta.addEventListener("scroll",()=>{gutter.scrollTop=ta.scrollTop;});
+  ta.addEventListener("input",()=>{badLine=null;drawGutter();});
+  editor.append(gutter,ta);cell.appendChild(editor);drawGutter();
+  const btns=el("div","btns");
+  const runB=el("button","btn"+(opts.tests?"":" primary"),"Run");runB.type="button";btns.appendChild(runB);
+  let checkB=null,hintB=null,ansB=null,resetB=null;
+  if(opts.tests){checkB=el("button","btn primary","Check my code");checkB.type="button";btns.appendChild(checkB);}
+  if(opts.hints&&opts.hints.length){hintB=el("button","btn ghost","Hint");hintB.type="button";btns.appendChild(hintB);}
+  if(opts.answer){ansB=el("button","btn ghost","Show answer");ansB.type="button";btns.appendChild(ansB);}
+  resetB=el("button","btn ghost","Reset code");resetB.type="button";btns.appendChild(resetB);
+  cell.appendChild(btns);
+  const term=el("div","term");term.hidden=true;term.setAttribute("aria-live","polite");cell.appendChild(term);
+  const results=el("div","results");cell.appendChild(results);
+  const hintbox=el("div","hintbox");cell.appendChild(hintbox);
+  const answer=el("div","answer");cell.appendChild(answer);
+
+  let inputs=[];
+  // Files the run wrote or changed, shown under the output (the practice files live in memory).
+  const filesChanged=r=>r&&r.files&&Object.keys(r.files).some(n=>!opts.files||opts.files[n]!==r.files[n]);
+  function showFiles(r){if(!filesChanged(r))return;
+    Object.keys(r.files).filter(n=>!opts.files||opts.files[n]!==r.files[n]).forEach(n=>{
+      const d=el("div","fileout");const h=el("div","filename",`File <b>${esc(n)}</b> after the run:`);const pre=el("pre");pre.textContent=r.files[n]||"(empty)";d.append(h,pre);term.appendChild(d);});}
+  // The answer box for input(). While the program keeps asking, the same box stays in the
+  // terminal and only the output above it is redrawn, so it never loses focus (removing a
+  // focused element sends focus elsewhere, and on a phone closes the keyboard).
+  let askForm=null,askInp=null;
+  function renderRun(r){
+    term.hidden=false;
+    const keep=r&&!r.err&&r.need!=null&&askForm&&askForm.parentNode===term?askForm:null;
+    [...term.childNodes].forEach(n=>{if(n!==keep)n.remove();});
+    const put=n=>term.insertBefore(n,keep);
+    if(!r){put(el("div","err","Python could not load here. Copy your code into Google Colab or JupyterLab to run it."));return;}
+    let any=false;
+    r.events.forEach(ev=>{const cls=ev[0]==="out"?"out":ev[0]==="prompt"?"p":"e";const sp=el("span",cls);sp.textContent=ev[1];put(sp);any=true;});
+    badLine=r.err&&r.err.line||null;drawGutter();
+    if(r.err){const f=friendly(r.err);put(el("div","err",esc(f.head)));if(f.tip)put(el("div","tip",esc(f.tip)));}
+    else if(r.need!=null){
+      if(keep){askInp.value="";if(document.activeElement!==askInp)askInp.focus({preventScroll:true});return;}
+      const form=el("form","ask");const lab=el("label",null,"The program is waiting for you. Type your answer and press Enter.");const inp=el("input");inp.type="text";inp.setAttribute("aria-label","Answer for input()");inp.autocomplete="off";
+      const b=el("button",null,"Enter");b.type="submit";
+      form.append(lab,inp,b);
+      // readOnly (not disabled) while Python runs, so the box keeps focus but can't take a second answer
+      form.addEventListener("submit",e=>{e.preventDefault();if(inp.readOnly)return;inp.readOnly=true;inputs.push(inp.value);execute().finally(()=>{inp.readOnly=false;});});
+      askForm=form;askInp=inp;term.appendChild(form);setTimeout(()=>inp.focus(),0);
+    }else if(!any&&!filesChanged(r)){term.appendChild(el("div","empty","The program ran and printed nothing."));}
+    if(r.need==null)showFiles(r);
+  }
+  async function execute(){
+    if(!pyReady&&!pyFailed){term.hidden=false;term.innerHTML=WAITING;}
+    const r=await runPy(ta.value,inputs,opts.watch||[],opts.files);
+    renderRun(r);
+  }
+  runB.addEventListener("click",()=>{inputs=[];execute();});
+  resetB.addEventListener("click",()=>{ta.value=starter;store.code[id]=starter;save();term.hidden=true;results.innerHTML="";inputs=[];badLine=null;drawGutter();});
+  if(hintB){let n=0;hintB.addEventListener("click",()=>{if(n<opts.hints.length){const d=el("div",null,"<b>Hint "+(n+1)+":</b> "+opts.hints[n]);hintbox.appendChild(d);n++;}if(n>=opts.hints.length)hintB.disabled=true;});}
+  if(ansB){ansB.addEventListener("click",()=>{if(answer.innerHTML){answer.innerHTML="";ansB.textContent="Show answer";return;}answer.innerHTML="<div class=\"note\">Try once more before you copy this. Read it, then close it and write it yourself.</div><pre></pre>";answer.querySelector("pre").textContent=opts.answer;numberLines(answer.querySelector("pre"));ansB.textContent="Hide answer";});}
+  if(checkB){
+    checkB.addEventListener("click",async()=>{
+      checkB.disabled=true;results.innerHTML=(!pyReady&&!pyFailed)?WAITING:"";
+      const rows=[],unit=UNIT;let allOk=true;
+      for(const t of opts.tests){
+        const r=await runPy(ta.value,t.inputs,opts.watch||[],t.files||opts.files);
+        if(!r){results.appendChild(el("div","res fail","<span class=\"tag\">Unavailable</span>Python could not load, so the check cannot run."));checkB.disabled=false;return;}
+        const plain=plainOf(r);
+        let ok=false,msg="";
+        if(r.err){const f=friendly(r.err);msg=f.head;}
+        else if(r.need!=null){msg="The program asked for more input than expected. Ask for exactly what the task says, in that order.";}
+        else{const res=t.check(plain,r.vals||{},ta.value,r);ok=res===true;if(!ok)msg=typeof res==="string"?res:"Not quite.";}
+        if(!ok)allOk=false;
+        const typed=t.inputs.length>6?t.inputs.slice(0,4).concat("\u2026",t.inputs.slice(-1)):t.inputs;const given=t.inputs.length?" (typed: "+typed.map(esc).join(", ")+")":"";
+        const row=el("div","res "+(ok?"pass":"fail"),`<span class="tag">${ok?"Pass":"Fail"}</span><b>${esc(t.label)}</b>${given}`+(ok?"":`<span class="got">${esc(msg)}${plain.trim()?"\nPrinted: "+esc(plain.trim().slice(0,120)):""}</span>`));
+        results.appendChild(row);
+      }
+      checkB.disabled=false;
+      if(UNIT!==unit)return;
+      if(allOk){store.done[id]=true;save();results.appendChild(el("div","banner good","All checks passed. Press Next to carry on."));drawDots();drawProgress();drawNext();}
+      else{const rv=reviewLinks(opts.review);if(rv)results.appendChild(rv);}
+    });
+  }
+  return cell;
+}
+
+/* ---------- refreshers: a wrong answer links back to the lessons it depends on ----------
+   Steps list them in review:[ids], quiz items in r:"id". The page remembers (per tab) which
+   exercise sent the student away, and shows a bar to go straight back. */
+const RETURN_KEY="g3-return";
+const getReturn=()=>{try{return JSON.parse(sessionStorage.getItem(RETURN_KEY));}catch(e){return null;}};
+const setReturn=v=>{try{if(v)sessionStorage.setItem(RETURN_KEY,JSON.stringify(v));else sessionStorage.removeItem(RETURN_KEY);}catch(e){}};
+function jumpTo(id){const t=STEP_INDEX[id];if(!t)return;
+  if(t.u===UNIT.id)go(t.s,t.i);else openUnit(t.u,id);}
+function openRefresher(id){const st=step();setReturn({id:st.id,title:st.title});jumpTo(id);}
+function reviewLinks(ids){
+  ids=(Array.isArray(ids)?ids:ids?[ids]:[]).filter(id=>STEP_INDEX[id]);
+  if(!ids.length)return null;
+  const box=el("div","review");box.appendChild(document.createTextNode("Need a refresher? "));
+  ids.forEach((id,k)=>{const t=STEP_INDEX[id];if(k)box.appendChild(document.createTextNode(" \u00b7 "));
+    const a=el("button","linkbtn");a.type="button";a.textContent=t.title+(t.u!==UNIT.id?` (unit ${t.u})`:"");
+    a.addEventListener("click",()=>openRefresher(id));box.appendChild(a);});
+  return box;
+}
+/* ---- Spreadsheet step: a small grid and formula boxes, checked with G3.sheet (content/sheet.js) ---- */
+function renderSheet(card,st){
+  const SH=G3.sheet,base=st.cells,tasks=st.tasks;
+  const refs=Object.keys(base).concat(...tasks.map(t=>SH.rangeCells(t.fill)));
+  let maxC=st.cols?st.cols-1:0,maxR=st.rows?st.rows-1:0;
+  refs.forEach(k=>{const r=SH.toRef(k);maxC=Math.max(maxC,r.c);maxR=Math.max(maxR,r.r);});
+  const put=SH.put;
+  card.appendChild(el("div",null,st.prompt));
+  const wrap=el("div","tablewrap"),table=el("table","sheet");wrap.appendChild(table);card.appendChild(wrap);
+  let showF=false,marks={},mine={};
+  const dateCells=new Set(Object.keys(st.fmt||{}).flatMap(r=>st.fmt[r]==="date"?SH.rangeCells(r):[]));   // st.fmt: {"B2:B6": "date"} shows those numbers as dates
+  const paint=()=>{
+    const g={...base};tasks.forEach((t,k)=>{const f=(mine[k]||"").trim();if(f){try{SH.parse(f);put(g,t,f);}catch(e){}}});
+    const vals=SH.evalGrid(g),fillSet=new Set(),owner={};
+    tasks.forEach((t,k)=>SH.rangeCells(t.fill).forEach(c=>{fillSet.add(c);owner[c]=k;}));
+    let h="<tr><th></th>";for(let c=0;c<=maxC;c++)h+=`<th>${SH.colName(c)}</th>`;h+="</tr>";
+    for(let r=0;r<=maxR;r++){h+=`<tr><th>${r+1}</th>`;
+      for(let c=0;c<=maxC;c++){const k=SH.refName(c,r),raw=g[k],isF=typeof raw==="string"&&raw[0]==="=",v=vals[k];
+        const mineHere=fillSet.has(k),cls=[];
+        if(typeof v==="number"&&!showF)cls.push("num");
+        if(mineHere){cls.push("fill");if(marks[owner[k]]&&marks[owner[k]].cells){cls.push("mine",marks[owner[k]].cells[k]?"ok":"no");}}
+        let txt=raw===undefined?"":showF&&isF?raw:SH.show(v);
+        if(typeof v==="number"&&!showF&&dateCells.has(k))txt=SH.dateShow(v);
+        if(mineHere&&raw===undefined)txt="";
+        h+=`<td class="${cls.join(" ")}">${esc(txt)}</td>`;}
+      h+="</tr>";}
+    table.innerHTML=h;};
+  const tg=el("button","btn","Show formulas");tg.type="button";
+  tg.addEventListener("click",()=>{showF=!showF;tg.textContent=showF?"Show values":"Show formulas";paint();});
+  card.appendChild(el("div","btns")).appendChild(tg);
+  const ins=[],fbs=[],box=el("div","fields");
+  tasks.forEach((t,k)=>{const f=el("div","field");const lab=el("label",null,t.label);const inp=el("input");inp.type="text";inp.autocomplete="off";inp.spellcheck=false;inp.autocapitalize="off";inp.className="formula";
+    inp.id="sh-"+st.id+"-"+k;lab.htmlFor=inp.id;inp.placeholder="=";
+    const saved=store.fields[inp.id];if(saved){inp.value=saved;mine[k]=saved;}
+    inp.addEventListener("input",()=>{store.fields[inp.id]=inp.value;save();});
+    inp.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();b.click();}});
+    const fb=el("div","small");f.append(lab,inp,fb);box.appendChild(f);ins.push([inp,f]);fbs.push(fb);});
+  card.appendChild(box);
+  const fb=el("div"),b=el("button","btn primary","Check");b.type="button";
+  b.addEventListener("click",()=>{let all=true;
+    tasks.forEach((t,k)=>{mine[k]=ins[k][0].value;const r=SH.check(st,k,ins[k][0].value);marks[k]=r;if(!r.ok)all=false;
+      ins[k][1].className="field "+(r.ok?"ok":"no");fbs[k].textContent=r.ok?"":r.msg;});
+    paint();
+    if(all){store.done[st.id]=true;save();fb.innerHTML=`<div class="banner good">All correct. ${st.why}</div>`;drawDots();drawProgress();drawNext();}
+    else withReview(fb,"<div class=\"note\">Some formulas are off. The messages under the red boxes say what each one gave.</div>",st.review);});
+  const bb=el("div","btns");bb.appendChild(b);
+  (st.hints||[]).length&&(()=>{let n=0;const hb=el("button","btn","Hint");hb.type="button";const hd=el("div","small");
+    hb.addEventListener("click",()=>{if(n<st.hints.length){hd.innerHTML+=`<p>${st.hints[n++]}</p>`;}if(n>=st.hints.length)hb.disabled=true;});bb.appendChild(hb);card.appendChild(hd);})();
+  card.append(bb,fb);
+  paint();
+  if(store.done[st.id]){tasks.forEach((t,k)=>{marks[k]={ok:true,cells:Object.fromEntries(SH.rangeCells(t.fill).map(c=>[c,true]))};ins[k][1].className="field ok";});paint();fb.innerHTML=`<div class="banner good">Done. ${st.why}</div>`;}
+}
+
+function withReview(fb,html,ids){fb.innerHTML=html;const r=reviewLinks(ids);if(r)fb.appendChild(r);}
+function returnBar(){
+  const r=getReturn();if(!r)return null;
+  if(r.id===step().id){setReturn(null);return null;}
+  const bar=el("div","returnbar");const b=el("button","btn");b.type="button";b.textContent="\u2190 Back to "+r.title;
+  b.addEventListener("click",()=>{setReturn(null);jumpTo(r.id);});
+  const x=el("button","linkbtn","Dismiss");x.type="button";x.addEventListener("click",()=>{setReturn(null);bar.remove();});
+  bar.append(b,x);return bar;
+}
+
+/* ---------- drills: questions generated from a saved seed, answers found by running Python ----------
+   A blank "__" is checked by running the code with the student's value, so any value that gives
+   the same output is right. Wrong answers are only marked; Show answers reveals them, but a set
+   whose answers were shown cannot be passed, so the student moves on to New questions. */
+// A predicted list counts however it is spaced or quoted: [64,90] is [64, 90], ["a"] is ['a'].
+const normAns=v=>{v=String(v).trim();if(/^\[.*\]$/s.test(v))return v.replace(/\s+/g,"").replace(/"/g,"'").toLowerCase();
+  return v.replace(/^(['"])(.*)\1$/,"$2").trim().toLowerCase();};
+const outText=r=>plainOf(r).replace(/\s+$/,"");
+const pickOut=(it,out)=>it.pick==="last"?out.split("\n").pop().trim():it.pick==="count"?String(out?out.split("\n").length:0):out;
+// Circuit placeholders (G3.logic.tag) become diagrams wherever they appear: steps, quiz, results.
+new MutationObserver(()=>document.querySelectorAll(".circ[data-e]:empty").forEach(s=>{
+  try{s.innerHTML=G3.logic.svg(JSON.parse(s.dataset.e),s.dataset.out||"X");}catch(e){s.textContent="(diagram missing)";}}))
+  .observe(document.documentElement,{childList:true,subtree:true});
+// A truth table to complete (cells td.tt-q): each cell is a button that cycles ? → 0 → 1, kept in
+// step with the text box, which still takes the column typed top to bottom.
+function ttCells(box,inp){
+  const cells=[...box.querySelectorAll("td.tt-q")];if(!cells.length)return;
+  inp.closest(".field").querySelector("label").textContent="Output column, top to bottom";
+  const btns=cells.map((td,k)=>{const b=el("button","ttb","?");b.type="button";b.setAttribute("aria-label",`Row ${k+1} output`);td.appendChild(b);
+    b.addEventListener("click",()=>{b.textContent=b.textContent==="0"?"1":"0";
+      inp.value=btns.map(x=>x.textContent).join("").replace(/\?+$/,"");inp.dispatchEvent(new Event("input"));draw();});return b;});
+  const draw=()=>{const v=inp.value.replace(/\s+/g,"");btns.forEach((b,k)=>{b.textContent=/[01]/.test(v[k]||"")?v[k]:"?";b.classList.toggle("set",b.textContent!=="?");});};
+  inp.addEventListener("input",draw);draw();
+}
+function renderDrill(st,card){
+  const seedKey=st.id+":seed";
+  if(!store.fields[seedKey]){store.fields[seedKey]=1+Math.floor(Math.random()*2147483646);save();}
+  const seed=store.fields[seedKey],shownKey=`${st.id}:${seed}:shown`;
+  card.appendChild(el("div",null,st.prompt));
+  const rows=st.make(G3.rng(seed)).map((it,k)=>{
+    const box=el("div","qbox");box.style.margin="0 0 18px";
+    // an ask item (theory) is a question in HTML with no code; a code item asks about its output
+    box.appendChild(el("div","qtext",`<b>${k+1}.</b> ${it.answer!=null?it.ask:esc(it.ask)}`));
+    if(it.answer==null){const code=el("pre","snip");code.textContent=it.code;box.appendChild(code);}
+    let target=null;
+    if(it.solution!=null){target=el("div","target");target.innerHTML=`It prints:<pre class="snip"><span class="waiting">working it out…</span></pre>`;box.appendChild(target);}
+    const field=el("div","field");const id=`d-${st.id}-${k}`;const key=`${st.id}:${seed}:${k}`;
+    const lab=el("label",null,it.solution!=null?"The blank":"Your answer");lab.htmlFor=id;
+    const inp=el("input");inp.type="text";inp.id=id;inp.autocomplete="off";inp.setAttribute("autocapitalize","off");inp.value=store.fields[key]||"";
+    inp.addEventListener("input",()=>{store.fields[key]=inp.value;save();});
+    field.append(lab,inp);const fb=el("div");box.append(field,fb);card.appendChild(box);ttCells(box,inp);
+    return {it,inp,fb,field,target,expect:null};
+  });
+  // the expected output of every item, from Python
+  const prep=Promise.all(rows.map(async row=>{
+    const it=row.it;if(it.answer!=null){row.expect=it.answer;return;}
+    const r=await runPy(it.solution!=null?it.code.replace("__",it.solution):it.code,[],[]);
+    row.expect=r&&!r.err?pickOut(it,outText(r)):null;
+    if(row.target){const pre=row.target.querySelector("pre");pre.textContent=row.expect==null?"(Python is unavailable)":row.expect;}
+  }));
+  const out=el("div");const bb=el("div","btns");
+  const check=el("button","btn primary","Check");check.type="button";
+  const show=el("button","btn ghost","Show answers");show.type="button";show.hidden=true;
+  const fresh=el("button","btn ghost","New questions");fresh.type="button";
+  bb.append(check,show,fresh);card.append(bb,out);
+  fresh.addEventListener("click",()=>{Object.keys(store.fields).filter(k=>k.startsWith(st.id+":")).forEach(k=>delete store.fields[k]);
+    store.fields[seedKey]=1+Math.floor(Math.random()*2147483646);save();renderStep();});
+  show.addEventListener("click",async()=>{const unit=UNIT;await prep;if(UNIT!==unit)return;store.fields[shownKey]=true;save();
+    rows.forEach(row=>{row.fb.innerHTML=`<div class="res"><span class="tag">Answer</span><b>${esc(row.it.solution!=null?row.it.solution:row.expect)}</b>${row.it.how?". "+row.it.how:""}</div>`;});
+    out.innerHTML=`<div class="note">Read through these, then press New questions and try a fresh set on your own.</div>`;show.hidden=true;});
+  check.addEventListener("click",async()=>{
+    const needPy=rows.some(r=>r.it.answer==null),unit=UNIT;
+    check.disabled=true;out.innerHTML=(needPy&&!pyReady&&!pyFailed)?WAITING:"";await prep;let ok=true;
+    for(const row of rows){
+      const v=row.inp.value.trim();let good=false,msg="";
+      if(!v)msg="Answer this one too.";
+      else if(row.it.answer!=null){good=G3.same(row.it,v);if(!good&&row.it.as==="logic")msg=G3.logic.hint(row.it,v);}
+      else if(row.it.solution!=null){
+        if(!/^-?\d+$/.test(v))msg="Type a whole number.";
+        else{const r=await runPy(row.it.code.replace("__",v),[],[]);
+          if(!r)msg="Python is unavailable.";
+          else if(r.err)msg=`With ${v}, Python stops with a ${r.err.type}.`;
+          else{const got=pickOut(row.it,outText(r));good=got===row.expect;if(!good)msg=`With ${v}, it prints ${got.split("\n").join(", ")||"nothing"}.`;}}
+      }else good=row.expect!=null&&normAns(v)===normAns(row.expect);
+      if(!good)ok=false;
+      row.field.className="field "+(good?"ok":"no");
+      row.fb.innerHTML=good||!msg?"":`<div class="res fail"><span class="tag">Not quite</span>${esc(msg)}</div>`;
+    }
+    check.disabled=false;
+    if(UNIT!==unit)return;
+    if(ok&&!store.fields[shownKey]){store.done[st.id]=true;save();out.innerHTML=`<div class="banner good">All correct. ${st.why||""}</div>`;drawDots();drawProgress();drawNext();}
+    else if(ok)out.innerHTML=`<div class="note">All correct, but the answers were shown for this set. Press New questions to earn it on a fresh one.</div>`;
+    else{withReview(out,`<div class="note">The red ones are off. Work them through again, or ask for the answers.</div>`,st.review);show.hidden=false;}
+  });
+  if(store.done[st.id])out.innerHTML=`<div class="banner good">Done. Press New questions for more practice.</div>`;
+}
+
+/* ---------- step renderers ---------- */
+function renderStep(){
+  const st=step();const total=stepsOf(cur.s).length;
+  stage.innerHTML="";
+  const rb=returnBar();if(rb)stage.appendChild(rb);
+  const card=el("section","step");
+  card.appendChild(el("p","eyebrow",`Session ${cur.s+1} · Step ${cur.i+1} of ${total}${st.optional?" · Optional":""}`));
+  const h=el("h2",null,esc(st.title));h.tabIndex=-1;card.appendChild(h);
+  if(st.type==="learn"){
+    card.appendChild(el("div",null,st.body));
+    if(st.example)card.appendChild(buildCell(st,{starter:st.example.code,files:st.example.files}));
+  }else if(st.type==="choice"){
+    card.appendChild(el("div",null,st.prompt));
+    const pre=el("pre","answer");pre.style.margin="0 0 8px";
+    const code=el("div","term");code.innerHTML="<pre style=\"margin:0\"></pre>";code.firstChild.textContent=st.code;card.appendChild(code);
+    const box=el("div","choices");
+    st.options.forEach((o,k)=>{const lab=el("label");const r=el("input");r.type="radio";r.name="c-"+st.id;r.value=k;lab.append(r,document.createTextNode(o));box.appendChild(lab);});
+    card.appendChild(box);
+    const fb=el("div");const b=el("button","btn primary","Check");b.type="button";
+    b.addEventListener("click",()=>{const sel=box.querySelector("input:checked");if(!sel){fb.innerHTML="<div class=\"note\">Pick an answer first.</div>";return;}
+      if(+sel.value===st.answer){store.done[st.id]=true;save();fb.innerHTML=`<div class="banner good">Correct. ${st.why}</div>`;drawDots();drawProgress();drawNext();}
+      else withReview(fb,"<div class=\"note\">Not quite. Run it in your head one line at a time, then try again.</div>",st.review);});
+    card.append(el("div","btns"),fb);card.querySelector(".btns").appendChild(b);
+    if(store.done[st.id])fb.innerHTML=`<div class="banner good">Done. ${st.why}</div>`;
+  }else if(st.type==="fields"){
+    card.appendChild(el("div",null,st.prompt));
+    const wrap=el("div","fields");const ins=[];
+    st.items.forEach((it,k)=>{const f=el("div","field");const lab=el("label",null,esc(it.label));const inp=el("input");inp.type="text";inp.autocomplete="off";inp.id="f-"+st.id+"-"+k;lab.htmlFor=inp.id;
+      const saved=store.fields[inp.id];if(saved)inp.value=saved;inp.addEventListener("input",()=>{store.fields[inp.id]=inp.value;save();});
+      f.append(lab,inp);wrap.appendChild(f);ins.push([inp,f,it]);});
+    card.appendChild(wrap);
+    const fb=el("div");const b=el("button","btn primary","Check");b.type="button";
+    b.addEventListener("click",()=>{let ok=true;ins.forEach(([inp,f,it])=>{const v=low(inp.value);const good=it.answer.includes(v);f.className="field "+(good?"ok":"no");if(!good)ok=false;});
+      if(ok){store.done[st.id]=true;save();fb.innerHTML=`<div class="banner good">All correct. ${st.why}</div>`;drawDots();drawProgress();drawNext();}
+      else withReview(fb,"<div class=\"note\">Some answers are off. Check the red boxes, work through them again, and retry.</div>",st.review);});
+    const bb=el("div","btns");bb.appendChild(b);card.append(bb,fb);
+    if(store.done[st.id])fb.innerHTML=`<div class="banner good">Done. ${st.why}</div>`;
+  }else if(st.type==="sheet"){
+    renderSheet(card,st);
+  }else if(st.type==="code"){
+    card.appendChild(el("div",null,st.prompt));
+    card.appendChild(buildCell(st,{starter:st.starter,tests:st.tests,hints:st.hints,answer:st.answer,watch:st.watch,review:st.review,files:st.files}));
+    if(store.done[st.id])card.appendChild(el("div","banner good","You have already passed this one. You can still change the code and check again."));
+  }else if(st.type==="flow"){
+    card.appendChild(el("div",null,st.body));
+    card.appendChild(el("div",null,st.svg));
+    card.appendChild(el("div",null,st.after));
+    const box=el("div","checks");const lab=el("label");const cb=el("input");cb.type="checkbox";cb.checked=!!store.done[st.id];
+    cb.addEventListener("change",()=>{if(cb.checked)store.done[st.id]=true;else delete store.done[st.id];save();drawDots();drawProgress();drawNext();});
+    lab.append(cb,document.createTextNode(st.tick));box.appendChild(lab);card.appendChild(box);
+  }else if(st.type==="quiz"){
+    card.appendChild(el("p",null,"Pick one answer for each question, then press Check. You need 4 out of 5 to pass, and you can retry."));
+    const qs=[];
+    st.items.forEach((it,k)=>{
+      const box=el("div","qbox");box.style.margin="0 0 14px";
+      box.appendChild(el("div","qtext",`<b>${k+1}.</b> ${it.q}`));
+      const ch=el("div","choices");
+      it.o.forEach((o,j)=>{const lab=el("label");const r=el("input");r.type="radio";r.name="q-"+st.id+"-"+k;r.value=j;lab.append(r,el("span",null,o));ch.appendChild(lab);});
+      const fb=el("div");box.append(ch,fb);card.appendChild(box);qs.push([ch,fb,it]);
+    });
+    const out=el("div");const bb=el("div","btns");const b=el("button","btn primary","Check");b.type="button";bb.appendChild(b);card.append(bb,out);
+    b.addEventListener("click",()=>{
+      let score=0,unanswered=0;
+      qs.forEach(([ch,fb,it])=>{const sel=ch.querySelector("input:checked");
+        if(!sel){unanswered++;fb.innerHTML="";return;}
+        const good=+sel.value===it.a;if(good)score++;
+        withReview(fb,`<div class="res ${good?"pass":"fail"}"><span class="tag">${good?"Correct":"Not quite"}</span>${good?"":"The answer is <b>"+it.o[it.a]+"</b>. "}${it.w}</div>`,good?null:it.r);});
+      if(unanswered){out.innerHTML=`<div class="note">${unanswered} question${unanswered>1?"s":""} left. Answer them all, then check again.</div>`;return;}
+      if(score>=4){store.done[st.id]=true;save();out.innerHTML=`<div class="banner good">You scored ${score} out of ${st.items.length}. Press Next to carry on.</div>`;drawDots();drawProgress();}
+      else{delete store.done[st.id];save();out.innerHTML=`<div class="note">You scored ${score} out of ${st.items.length}. Read the explanations, change your answers and check again.</div>`;drawDots();drawProgress();}
+    });
+    if(store.done[st.id])out.innerHTML="<div class=\"banner good\">You have already passed this quiz. You can retake it any time.</div>";
+  }else if(st.type==="drill"){
+    renderDrill(st,card);
+  }else if(st.type==="checklist"){
+    card.appendChild(el("div",null,st.body));
+    const box=el("div","checks");
+    st.items.forEach((t,k)=>{const key=st.id+"-"+k;const lab=el("label");const cb=el("input");cb.type="checkbox";cb.checked=!!store.fields[key];
+      cb.addEventListener("change",()=>{store.fields[key]=cb.checked;const all=st.items.every((_,j)=>store.fields[st.id+"-"+j]);if(all)store.done[st.id]=true;else delete store.done[st.id];save();drawDots();drawProgress();});
+      lab.append(cb,document.createTextNode(t));box.appendChild(lab);});
+    card.appendChild(box);card.appendChild(el("div",null,st.end));
+  }
+  card.querySelectorAll("pre").forEach(numberLines);
+  stage.appendChild(card);
+}
+// Numbers each line of a read-only code block (CSS counter, so copying skips the numbers).
+// One-liners stay plain, and program output (drill "It prints:" boxes) is never numbered.
+function numberLines(pre){
+  if(pre.closest(".target")||pre.classList.contains("numbered"))return;
+  const lines=pre.innerHTML.replace(/\n+$/,"").split("\n");
+  if(lines.length<2)return;
+  pre.innerHTML=lines.map(l=>`<span class="ln">${l}</span>`).join("\n");pre.classList.add("numbered");
+}
+
+
+/* ---------- chrome ---------- */
+const reqOf=sessions=>{const a=[];sessions.forEach(se=>se.steps.forEach(st=>{if(!st.optional&&st.type!=="learn")a.push(st.id);}));return a;};
+const required=()=>reqOf(SESSIONS);
+function drawProgress(){const req=required();const n=req.filter(id=>store.done[id]).length;$("#ptext").textContent=`${n} of ${req.length} exercises done`;$("#pbar").style.width=(100*n/req.length)+"%";}
+function drawSessions(){const box=$("#sessions");box.innerHTML="";SESSIONS.forEach((se,i)=>{const b=el("button",null,`<span class="n">${i+1}</span>${esc(se.short)}`);b.type="button";b.setAttribute("role","tab");b.setAttribute("aria-current",i===cur.s?"true":"false");b.addEventListener("click",()=>go(i,0));box.appendChild(b);});}
+function drawDots(){const box=$("#dots");box.innerHTML="";stepsOf(cur.s).forEach((st,i)=>{const b=el("button",(store.done[st.id]?"done ":"")+(st.optional?"opt":""),String(i+1));b.type="button";b.setAttribute("aria-label",`Step ${i+1}: ${st.title}${store.done[st.id]?", done":""}${st.optional?", optional":""}`);if(i===cur.i)b.setAttribute("aria-current","step");b.addEventListener("click",()=>go(cur.s,i));box.appendChild(b);});}
+function lastStep(){return cur.s===SESSIONS.length-1&&cur.i===stepsOf(cur.s).length-1;}
+function drawNext(){const nb=$("#next");const end=lastStep();nb.textContent=end?(NEXT_UNIT?`${NEXT_UNIT.short}${NEXT_UNIT.locked?" (locked)":""} \u2192`:"Finished"):"Next";nb.disabled=end&&!NEXT_UNIT;$("#back").disabled=(cur.s===0&&cur.i===0);}
+function render(){if(!me||!me.name)return showProfiles();drawHello();drawSessions();drawProgress();drawDots();renderStep();drawNext();}
+
+/* ---------- why this course: a short pitch, mostly for parents (public site only) ----------
+   It is the first screen of a first visit, and later opens from the foot of the page or ?why=1. */
+function priceTag(pl){const until=pl.offer&&new Date(pl.until+"T12:00:00").toLocaleDateString("en-SG",{day:"numeric",month:"long",year:"numeric"});
+  return `<div class="pricetag">${pl.offer?`<span class="pricebadge">${esc(pl.offer)}</span>`:""}<span class="pricenow"><b>${money(pl.amount)}</b>${pl.offer?` <s aria-label="regular price ${money(pl.regular)}">${money(pl.regular)}</s>`:""}</span><span class="pricewhat">${esc(pl.name)}</span>${pl.offer?`<span class="priceuntil">Offer ends ${esc(until)}</span>`:""}</div>`;}
+function pitch(card,start){
+  const P=G3.paywall,units=G3.catalogue.filter(u=>BUILT[u.id]||P.locked(u.id));
+  const covered=new Set(units.flatMap(u=>G3.outcomesOf(u.outcomes))).size,all=new Set(G3.catalogue.flatMap(u=>G3.outcomesOf(u.outcomes))).size;
+  card.appendChild(el("p","whylead","For Sec 3 and 4 students taking <b>G3 Computing</b> (syllabus K349). Short lessons, then practice that is checked straight away, on a phone or laptop."));
+  card.appendChild(el("ul","whylist",[
+    ["Real Python in the browser","Write it, run it, have it checked. Nothing to install."],
+    ["Spreadsheets and theory too","Formulas, binary, logic gates, networks and more, with fresh practice questions."],
+    ["Shows the weak spots","Quick quizzes and a progress page, topic by topic."],
+    [`${units.length} units`,`They cover ${covered} of the ${all} syllabus outcomes.`]
+  ].map(([h,t])=>`<li><b>${h}.</b> ${t}</li>`).join("")));
+  // the walkthrough: real screens of the course (shots/, taken by tools/pitch_shots.js)
+  card.appendChild(el("h3",null,"A look inside"));
+  [["python",356,440,"Python is run and checked","This program forgets zero, and the check shows it."],
+   ["sheet",356,444,"Spreadsheet formulas too","A typed-in number is caught, with the reason."],
+   ["progress",356,272,"Weak topics come first","From the quizzes taken, with the time per question."]].forEach(([f,w,h,head,text],k)=>
+    card.appendChild(el("figure","shot",`<figcaption><b>${k+1}. ${head}.</b> ${text}</figcaption><img src="shots/${f}.png" width="${w}" height="${h}" loading="lazy" alt="Screen from the course: ${head.toLowerCase()}">`)));
+  card.appendChild(el("p",null,`<b>Try ${P.free.length} units free</b>, with no sign-up. Progress stays on your child’s device.`));
+  if(start)card.appendChild(start);
+  if(P.unlocked)return;
+  const buy=el("div","buybox");buy.hidden=true;card.appendChild(buy);
+  apiJson("/plans").then(r=>{if(!r.ok||!r.buy||!r.plans.length)return;
+    buy.hidden=false;buy.appendChild(el("h3",null,"The full course"));buy.appendChild(el("div",null,priceTag(r.plans[0])));
+    buy.appendChild(el("p","idxnote",`One payment, not a subscription. Up to ${P.devices} devices. No refunds, so try the free units first. <a href="terms.html">Terms of purchase</a>`));
+    const b=el("button","btn primary buycta","Buy full access");b.type="button";b.addEventListener("click",()=>showUnlock());buy.appendChild(b);
+  }).catch(()=>{});
+}
+function showWhy(push){
+  if(push!==false)pushOverlay("why");
+  $(".app").classList.add("browsing");window.scrollTo({top:0});pitch(quizCard("Why this course?"));
+}
+
+/* ---------- profile picker (first visit, or the header's Profiles link) ---------- */
+function drawHello(){$("#hello").hidden=!me;$("#uname").textContent=me?me.name:"";}
+function switchTo(id){const p=profiles.list.find(x=>x.id===id);profiles.current=id;saveProfiles();location.href="?u="+((p&&p.unit)||"P1");}
+function nameForm(id,label,button,value,onSave){
+  const form=el("form");form.style.margin="0 0 16px";
+  const lab=el("label",null,esc(label));lab.htmlFor=id;lab.style.cssText="display:block;font-weight:500;margin:0 0 6px";
+  const inp=el("input","namefield");inp.type="text";inp.id=id;inp.maxLength=40;inp.autocomplete="off";inp.value=value||"";
+  const bb=el("div","btns");const ok=el("button","btn primary",esc(button));ok.type="submit";bb.appendChild(ok);
+  const fb=el("div");form.append(lab,inp,bb,fb);
+  form.addEventListener("submit",e=>{e.preventDefault();const v=cleanName(inp.value);
+    const err=!v?"Type a name first.":profiles.list.some(p=>p.name.toLowerCase()===v.toLowerCase()&&!(me&&p.id===me.id&&id==="renamebox"))?`There is already a profile called ${v}.`:"";
+    if(err){fb.innerHTML=`<div class="note">${esc(err)}</div>`;inp.focus();return;}
+    onSave(v);});
+  return form;
+}
+function addProfile(name){const p={id:newId(),name,unit:UNIT.id,pathway:"default",term:0};profiles.list.push(p);switchTo(p.id);}
+function deleteProfile(id){
+  ls.keys().filter(k=>k.endsWith("@"+id)).forEach(k=>ls.del(k));
+  profiles.list=profiles.list.filter(p=>p.id!==id);
+  if(profiles.current===id){profiles.current=profiles.list.length?profiles.list[0].id:null;}
+  saveProfiles();location.href=location.pathname;
+}
+/* ---------- save to / load from a file: every profile and its progress ---------- */
+const BACKUP_TAG="g3-course-progress";
+const progressKeys=()=>ls.keys().filter(k=>/^g3-(u-[A-Z]\d+|quiz|cov)@/.test(k));
+function backupText(){
+  const data={};progressKeys().forEach(k=>{data[k]=ls.get(k);});
+  return JSON.stringify({app:BACKUP_TAG,version:2,saved:new Date().toISOString(),profiles,data});
+}
+function saveBackup(){
+  const a=el("a");a.href=URL.createObjectURL(new Blob([backupText()],{type:"application/json"}));
+  a.download=`g3-progress-${new Date().toISOString().slice(0,10)}.json`;document.body.appendChild(a);a.click();
+  setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},1000);
+}
+// Merge: a profile from the file replaces the one with the same id (same person, newer save);
+// others are added. A different person with a name already in use gets "(2)" after the name.
+function loadBackup(text){
+  let f;try{f=JSON.parse(text);}catch(e){throw new Error("That file is not a saved progress file.");}
+  if(!f||f.app!==BACKUP_TAG||!f.profiles||!Array.isArray(f.profiles.list)||typeof f.data!=="object")throw new Error("That file is not a saved progress file.");
+  const ids=new Set();let n=0;
+  f.profiles.list.forEach(q=>{
+    if(!q||typeof q.id!=="string"||!/^p[a-z0-9]+$/.test(q.id))return;
+    let name=cleanName(q.name||"");const mine=profiles.list.find(p=>p.id===q.id);
+    if(!mine){let base=name,k=2;while(profiles.list.some(p=>p.name.toLowerCase()===name.toLowerCase()))name=`${base} (${k++})`;}
+    const entry={id:q.id,name,unit:/^[A-Z]\d+$/.test(q.unit)?q.unit:"P"+(parseInt(q.week,10)||1),  // version 1 files have week
+      pathway:typeof q.pathway==="string"&&G3.pathways[q.pathway]?q.pathway:"default",term:Math.max(0,parseInt(q.term,10)||0)};
+    if(mine){Object.assign(mine,entry);ls.keys().filter(k=>k.endsWith("@"+q.id)).forEach(k=>ls.del(k));}else profiles.list.push(entry);
+    ids.add(q.id);n++;
+  });
+  Object.entries(f.data).forEach(([k,v])=>{k=fromWeekKey(k)||k;const m=k.match(/^g3-(?:u-[A-Z]\d+|quiz|cov)@(p[a-z0-9]+)$/);if(m&&ids.has(m[1])&&typeof v==="string")ls.set(k,v);});
+  if(!n)throw new Error("That file has no profiles in it.");
+  if(!profiles.current||!profiles.list.some(p=>p.id===profiles.current))profiles.current=ids.has(f.profiles.current)?f.profiles.current:[...ids][0];
+  saveProfiles();return n;
+}
+/* ---- Google Drive backup (optional) ----
+   The same backup file, kept in this person's own Drive in the hidden app-data folder (scope
+   drive.appdata: this app can see only the one file it made, and nothing else in their Drive).
+   It goes straight from the browser to Google; no server of ours sees it. It is switched on by
+   an OAuth client ID (see GOOGLE_DRIVE.md), and only works on a secure address in a page
+   of its own: Google's sign-in popup is blocked inside an embedded frame, so a Google Sites embed
+   has to open the course in its own tab. */
+const GOOGLE_CLIENT_ID=window.G3_GOOGLE_CLIENT_ID||"";
+const driveOn=()=>!!GOOGLE_CLIENT_ID&&window.isSecureContext&&window.self===window.top;
+const DRIVE_NAME="g3-course-progress.json";
+let gisLoad=null,driveTok=null,driveExp=0;
+const loadGIS=()=>gisLoad||(gisLoad=new Promise((ok,no)=>{const s=document.createElement("script");s.src="https://accounts.google.com/gsi/client";
+  s.onload=ok;s.onerror=()=>{gisLoad=null;no(new Error("Could not reach Google sign-in. Check the connection and try again."));};document.head.appendChild(s);}));
+async function driveToken(){
+  if(driveTok&&Date.now()<driveExp)return driveTok;
+  await loadGIS();
+  return new Promise((ok,no)=>{
+    const c=google.accounts.oauth2.initTokenClient({client_id:GOOGLE_CLIENT_ID,scope:"https://www.googleapis.com/auth/drive.appdata",
+      callback:r=>{if(r.error)no(new Error("Google sign-in did not go through ("+r.error+")."));else{driveTok=r.access_token;driveExp=Date.now()+((r.expires_in||3600)-60)*1000;ok(driveTok);}},
+      error_callback:e=>no(new Error(e&&e.type==="popup_closed"?"Sign-in was closed before it finished.":"Google sign-in could not open. Allow pop-ups for this page and try again."))});
+    c.requestAccessToken();});
+}
+async function driveFetch(url,opt={}){
+  const t=await driveToken();
+  const r=await fetch(url,{...opt,headers:{...(opt.headers||{}),Authorization:"Bearer "+t}});
+  if(r.status===401)driveTok=null;
+  if(!r.ok)throw new Error("Google Drive refused that (error "+r.status+").");
+  return r;
+}
+async function driveFind(){
+  const r=await driveFetch("https://www.googleapis.com/drive/v3/files?spaces=appDataFolder&fields=files(id,modifiedTime)&q="+encodeURIComponent(`name='${DRIVE_NAME}'`));
+  return (await r.json()).files[0]||null;
+}
+async function driveSave(){
+  const f=await driveFind();
+  if(f&&!confirm("This will replace the progress already saved in your Google Drive (saved "+new Date(f.modifiedTime).toLocaleString()+") with the progress in this browser. Carry on?"))return false;
+  const text=backupText();
+  if(f)await driveFetch("https://www.googleapis.com/upload/drive/v3/files/"+f.id+"?uploadType=media",{method:"PATCH",headers:{"Content-Type":"application/json"},body:text});
+  else{const b="g3b"+Math.random().toString(36).slice(2);
+    await driveFetch("https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart",{method:"POST",headers:{"Content-Type":"multipart/related; boundary="+b},
+      body:`--${b}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${JSON.stringify({name:DRIVE_NAME,parents:["appDataFolder"]})}\r\n--${b}\r\nContent-Type: application/json\r\n\r\n${text}\r\n--${b}--`});}
+  return true;
+}
+async function driveLoad(){
+  const f=await driveFind();if(!f)throw new Error("There is no saved progress in this Google account yet. Use Save to Google Drive first.");
+  return loadBackup(await (await driveFetch("https://www.googleapis.com/drive/v3/files/"+f.id+"?alt=media")).text());
+}
+const DRIVE_TIP="Your progress is kept in a hidden folder in your Google Drive. Only this course can open it, and it can't see any of your other files.";
+function driveButtons(canSave,fb){
+  const row=el("div","btns");
+  const say=(t,cls)=>{fb.innerHTML=`<div class="${cls||"note"}">${esc(t)}</div>`;};
+  const mk=(label,fn)=>{const b=el("button","btn",label);b.type="button";b.setAttribute("aria-description",DRIVE_TIP);b.appendChild(helpTip(DRIVE_TIP));b.addEventListener("click",async()=>{b.disabled=true;say("Waiting for Google...");
+    try{await fn(say);}catch(e){say(e.message);}b.disabled=false;});return b;};
+  if(canSave)row.appendChild(mk("Save to Google Drive",async say=>{if(await driveSave())say("Saved to your Google Drive.","banner good");else fb.innerHTML="";}));
+  row.appendChild(mk("Load from Google Drive",async say=>{const n=await driveLoad();say(`Loaded ${n} profile${n===1?"":"s"}.`,"banner good");setTimeout(()=>{location.href=location.pathname;},900);}));
+  return row;
+}
+// A "?" in a circle: the text shows on hover or keyboard focus (desktop) and toggles on tap (phone).
+// It sits inside a button, so it is a plain span (no nested button); a tap on it opens the text and does not press the button.
+function helpTip(text){
+  const wrap=el("span","helptip");
+  const b=el("span","helpbtn","?");b.setAttribute("aria-hidden","true");
+  const tip=el("span","helptext",esc(text));tip.setAttribute("aria-hidden","true");tip.id="tip"+Math.random().toString(36).slice(2,8);
+  // keep the text on screen: it opens above the ?, shifted sideways if it would run off an edge
+  const place=()=>{tip.style.left="0px";const was=tip.style.display;tip.style.display="block";tip.style.visibility="hidden";
+    const w=tip.offsetWidth,r=wrap.getBoundingClientRect(),want=Math.max(8,Math.min(r.left+r.width/2-w/2,innerWidth-w-8));
+    tip.style.left=(want-r.left)+"px";tip.style.display=was;tip.style.visibility="";};
+  const set=on=>{if(on)place();wrap.classList.toggle("open",on);};
+  if(matchMedia("(hover:hover)").matches){wrap.addEventListener("mouseenter",place);}   // a phone only needs the tap
+  wrap.addEventListener("click",e=>{e.stopPropagation();e.preventDefault();set(!wrap.classList.contains("open"));});
+  document.addEventListener("click",e=>{if(!wrap.contains(e.target))set(false);});
+  document.addEventListener("keydown",e=>{if(e.key==="Escape")set(false);});
+  wrap.append(b,tip);return wrap;
+}
+function backupBox(canSave){
+  const box=el("div");box.style.cssText="border-top:1px solid var(--line);padding-top:14px";
+  box.appendChild(el("p",null,canSave?"<b>Back up or move.</b> Save everyone's progress to a file, then load it in another browser or after clearing this one.":"<b>Been here before?</b> Load a progress file you saved earlier."));
+  const bb=el("div","btns");const fb=el("div");
+  if(canSave){const sv=el("button","btn","Save to file");sv.type="button";sv.addEventListener("click",saveBackup);bb.appendChild(sv);}
+  const pick=el("input");pick.type="file";pick.accept=".json,application/json";pick.hidden=true;
+  const ld=el("button","btn","Load from file");ld.type="button";ld.addEventListener("click",()=>pick.click());
+  pick.addEventListener("change",async()=>{const file=pick.files[0];pick.value="";if(!file)return;
+    try{const n=loadBackup(await file.text());fb.innerHTML=`<div class="banner good">Loaded ${n} profile${n===1?"":"s"}.</div>`;setTimeout(()=>{location.href=location.pathname;},900);}
+    catch(e){fb.innerHTML=`<div class="note">${esc(e.message)}</div>`;}});
+  bb.append(ld,pick);box.appendChild(bb);
+  if(driveOn()){box.appendChild(driveButtons(canSave,fb));}
+  box.appendChild(fb);return box;
+}
+function showProfiles(){
+  $(".app").classList.add("needname");stage.innerHTML="";
+  const card=el("section","step");
+  const first=!profiles.list.length;
+  const sell=first&&G3.paywall.on;if(sell)$(".app").classList.add("newhere");  // no unit title above the pitch
+  const h=el("h2",null,sell?"Computing practice that marks itself":first?"Welcome":"Who is learning?");h.tabIndex=-1;card.appendChild(h);
+  if(sell){
+    const start=nameForm("namebox","Student’s first name (used only to greet them; it stays in this browser)","Start free","",addProfile);
+    pitch(card,start);card.appendChild(backupBox(false));
+  }else if(first){
+    card.appendChild(el("p",null,"What is your name? It is only used to greet you, and it stays in this browser."));
+    card.appendChild(nameForm("namebox","Your name","Start","",addProfile));
+    card.appendChild(backupBox(false));
+  }else{
+    card.appendChild(el("p",null,"Everyone who shares this browser can have their own profile with their own progress. Anyone using the browser can open any profile."));
+    const list=el("div","profiles");
+    profiles.list.forEach(p=>{
+      const row=el("div","prow");
+      const isMe=me&&p.id===me.id;
+      const b=el("button","btn"+(isMe?" primary":""));b.type="button";b.textContent=(p.name||"(no name)")+(isMe?" (current)":"");
+      b.addEventListener("click",()=>{if(isMe&&me.name)leaveOverlay();else switchTo(p.id);});
+      const d=el("button","btn ghost","Delete");d.type="button";let armed=false;
+      d.addEventListener("click",()=>{if(!armed){armed=true;d.textContent=`Tap again to delete ${p.name||"this profile"} and all their progress`;setTimeout(()=>{armed=false;d.textContent="Delete";},4000);return;}deleteProfile(p.id);});
+      row.append(b,d);list.appendChild(row);
+    });
+    card.appendChild(list);
+    if(me)card.appendChild(nameForm("renamebox",me.name?`Rename ${me.name}`:"Your name",me.name?"Save name":"Start",me.name,v=>{const named=!!me.name;me.name=v;saveProfiles();if(named)leaveOverlay();else{$(".app").classList.remove("needname");render();}}));
+    card.appendChild(nameForm("addbox","Add someone else","Add profile","",addProfile));
+    card.appendChild(backupBox(true));
+  }
+  stage.appendChild(card);
+  if((first&&!sell)||(me&&!me.name))setTimeout(()=>{const i=$(first?"#namebox":"#renamebox");if(i)i.focus();},0);
+}
+$("#rename").addEventListener("click",()=>{showProfiles();pushOverlay("profiles");window.scrollTo({top:0});});
+
+/* ---------- course view: every unit, by school term ----------
+   The profile's school term (me.term, picked here) splits the course into this term, unfinished
+   units from earlier terms (catch up) and next term (up next), then the whole order. Units not
+   built yet are listed so the student sees where the course is going. */
+function unitProgress(id){const u=BUILT[id];if(!u||!me)return null;const req=reqOf(u.sessions),d=storeOf(id).done||{};return {n:req.filter(x=>d[x]).length,of:req.length};}
+function showCourse(push){
+  if(push!==false)pushOverlay("course");
+  $(".app").classList.add("browsing");stage.innerHTML="";window.scrollTo({top:0});
+  const T=PATHWAY.terms,term=Math.min(Math.max(0,me.term||0),T.length-1);
+  const card=el("section","step");
+  const top=el("div","idxtop");top.appendChild(el("h2",null,"Contents"));
+  const close=el("button","btn ghost","Close");close.type="button";close.addEventListener("click",()=>leaveOverlay());top.appendChild(close);
+  card.appendChild(top);
+  const lab=el("label","idxlabel","Your school term");lab.htmlFor="termq";
+  const sel=el("select","namefield");sel.id="termq";
+  T.forEach((t,k)=>{const o=el("option",null,esc(t.label));o.value=String(k);if(k===term)o.selected=true;sel.appendChild(o);});
+  sel.addEventListener("change",()=>{me.term=+sel.value;saveProfiles();showCourse(false);});
+  card.append(lab,sel,el("p","idxnote",`Units are in the order a typical school teaches them. That order is our best guess, so your school's may differ: use Catch up and the full list below.`));
+  if(G3.paywall.on){const pw=el("div","paybanner");const unl=G3.paywall.unlocked,P=G3.paywall;
+    pw.innerHTML=unl?`<b>Full course unlocked</b>${P.info&&P.info.e?" until "+esc(new Date(P.info.e).toLocaleDateString()):""}. `
+      :`<b>Free: ${esc(P.free.join(", "))}.</b> The other units, marked <i>paid</i>, need paid access. You can see what is in each one before you buy. `;
+    const lb=el("button",unl?"linkbtn":"btn primary buycta",unl?"Details":"Buy full access or sign in");lb.type="button";lb.addEventListener("click",()=>showUnlock());pw.appendChild(lb);card.appendChild(pw);}
+  const list=el("div","idxlist");card.appendChild(list);
+  const finished=id=>{const p=unitProgress(id);return !!p&&p.n===p.of;};
+  const row=(id,tag)=>{const c=CAT[id],p=unitProgress(id),here=id===UNIT.id,lk=!p&&G3.paywall.locked(id);
+    const b=el("button","idxrow unitrow"+(p||lk?"":" planned")+(lk?" paidrow":"")+(finished(id)?" done":""));b.type="button";
+    const state=lk?"<b>paid</b>":!p?"coming later":finished(id)?'<span class="tick">done</span>':`${p.n} of ${p.of} done`;
+    b.innerHTML=`<span class="idxmeta">${esc(c.id)} · ${esc(G3.strands[c.strand])}${tag?" · "+tag:""}${here?" · you are here":""} · ${state}</span><span class="idxtitle">${esc(c.title)}</span>`;
+    if(lk)b.addEventListener("click",()=>showUnlock(id));else if(!p)b.disabled=true;else b.addEventListener("click",()=>{if(here)leaveOverlay();else openUnit(id);});
+    return b;};
+  const group=(title,ids,tag)=>{if(!ids.length)return;list.appendChild(el("h3","idxweek",esc(title)));ids.forEach(id=>list.appendChild(row(id,tag)));};
+  group(`This term: ${T[term].label}`,T[term].units);
+  group("Catch up",T.slice(0,term).flatMap(t=>t.units).filter(id=>BUILT[id]&&!finished(id)),"from an earlier term");
+  if(T[term+1])group(`Up next: ${T[term+1].label}`,T[term+1].units);
+  list.appendChild(el("h3","idxweek","The whole course"));
+  T.forEach(t=>{list.appendChild(el("div","idxsession",esc(t.label+(t.test?" · "+t.test:""))));t.units.forEach(id=>list.appendChild(row(id)));});
+  stage.appendChild(card);
+}
+/* ---------- paid units: enter a code, buy access, come back from paying ----------
+   Only on the public build (G3.paywall.on). Paid units are fetched from the Worker with a token kept in
+   localStorage (see content/paywall.js). The price is set by the Worker; nothing here decides it. */
+const money=c=>"S$"+(c%100?(c/100).toFixed(2):String(c/100));
+const apiJson=(path,body)=>fetch(G3.paywall.api+path,body===undefined?{}:{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)}).then(r=>r.json());
+const setToken=t=>{try{localStorage.setItem(G3.paywall.KEY,t);}catch(e){}};
+// Email sign-in: the address, a bot check (Cloudflare Turnstile, loaded only here), then the emailed code.
+let turnstileLoad=null;
+const loadTurnstile=()=>turnstileLoad||(turnstileLoad=new Promise((ok,no)=>{if(window.turnstile)return ok();const s=document.createElement("script");
+  s.src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";s.async=true;s.onload=()=>ok();s.onerror=()=>{turnstileLoad=null;s.remove();no();};document.head.appendChild(s);}));
+// The "are you human" box. There is only ever one on the page: it appears in the form being used (on the
+// first tap or keystroke there) and leaves the other form. It says what is happening in its own place, so a box that never appears
+// (blocked, slow, failed) is not a silent dead end. A press made too early is sent once the box passes.
+// the owner is told, once per visit: only what went wrong (the server adds the kind of device)
+let blockReported=false;
+const reportBlocked=why=>{if(blockReported)return;blockReported=true;fetch(G3.paywall.api+"/blocked",{method:"POST",body:JSON.stringify({why}),keepalive:true}).catch(()=>{});};
+let activeCheck=null;
+function botCheck(slot,fb,form){
+  slot.className="botslot";
+  const msg=el("p","idxnote"),box=el("div");slot.append(msg,box);msg.hidden=true;
+  let widget=null,problem="",wanted=false,tap=false,timer=null,watch=[],run=0;
+  const quiet=()=>{clearTimeout(timer);watch.forEach(clearTimeout);watch=[];};
+  const passed=()=>widget!=null&&!!turnstile.getResponse(widget);
+  const say=h=>{msg.innerHTML=h;msg.hidden=!h;};
+  const failed=(why,blocked,kind)=>{problem=why;quiet();reportBlocked(kind);say((blocked?`<b>This device seems to be blocking the “human check”${why?" ("+esc(why)+")":""}.</b> `:`<b>The “human check” box did not work${why?" ("+esc(why)+")":""}.</b> `)
+      +`Screen Time or other web restrictions, or a content blocker, can block it: allow <b>challenges.cloudflare.com</b>, or use another device. `);
+    const again=el("button","linkbtn","Try again");again.type="button";again.addEventListener("click",start);msg.appendChild(again);
+    msg.appendChild(document.createTextNode(" · "));const c=el("a",null,"Contact us");c.href="contact.html";msg.appendChild(c);if(wanted){wanted=false;fb.innerHTML="";}};
+  // A blocked box gives no result and no error: it just leaves no space where it should be.
+  function look(){watch=[
+    setTimeout(()=>{if(!passed()&&!tap&&box.offsetParent&&box.offsetHeight<20)failed("nothing appeared",true,"empty");},8000),
+    setTimeout(()=>{if(!passed()&&!tap&&box.offsetParent)failed("it did not finish",true,"unfinished");},30000)];}
+  function start(){
+    problem="";tap=false;say("Loading the “human check” box…");quiet();
+    timer=setTimeout(()=>{if(widget==null)failed("it did not load",true,"load");},15000);
+    const mine=run;
+    loadTurnstile().then(()=>{if(mine!==run)return;if(widget!=null){turnstile.reset(widget);say("");look();return;}
+      widget=turnstile.render(box,{sitekey:G3.paywall.turnstile,
+        callback:()=>{problem="";quiet();say("");if(wanted){wanted=false;form.requestSubmit();}},
+        "error-callback":code=>{failed("error "+code,false,"error");return true;},
+        "before-interactive-callback":()=>{tap=true;},
+        "unsupported-callback":()=>failed("this browser is not supported",false,"unsupported")});
+      quiet();say("");look();}).catch(()=>{if(mine===run)failed("it did not load",true,"load");});
+  }
+  const me={leave(){run++;quiet();if(widget!=null)turnstile.remove(widget);widget=null;box.innerHTML="";problem="";wanted=false;say("");fb.innerHTML="";}};
+  // taking the other box away must not move the field under the finger
+  function use(){if(activeCheck===me)return;const top=form.getBoundingClientRect().top;if(activeCheck)activeCheck.leave();activeCheck=me;
+    window.scrollBy(0,form.getBoundingClientRect().top-top);start();}
+  form.addEventListener("focusin",use);form.addEventListener("input",use);
+  return {
+    token(){use();const t=widget==null?"":turnstile.getResponse(widget)||"";
+      if(!t){wanted=!problem;fb.innerHTML=problem?`<div class="note">The “human check” has not passed: see the message above this button.</div>`:`<div class="note">${widget==null?"The “human check” box is still loading.":"Waiting for the “human check” box above. If it shows a tick box, tap it."} We carry on as soon as it passes.</div>`;}
+      return t;},
+    reset(){if(widget!=null)turnstile.reset(widget);}
+  };
+}
+function signInForm(card,done){
+  const field=(id,label,set)=>{const f=el("div","field"),l=el("label",null,label),i=el("input","namefield");l.htmlFor=id;i.id=id;i.required=true;Object.assign(i,set);f.append(l,i);return [f,i];};
+  const ask=el("form","quizform signform"),[ef,mail]=field("simail","Email address",{type:"email",autocomplete:"email"});
+  const bot=el("div"),send=el("button","btn primary","Email me a code"),fb=el("div");send.type="submit";ask.append(ef,bot,send,fb);card.appendChild(ask);
+  const enter=el("form","quizform signform"),[cf,code]=field("sicode","6-digit code from the email",{type:"text",inputMode:"numeric",autocomplete:"one-time-code",maxLength:8});
+  const go=el("button","btn primary","Sign in"),fb2=el("div");go.type="submit";enter.append(cf,go,fb2);enter.hidden=true;card.appendChild(enter);
+  const offline=`<div class="note">Could not reach the server. Check your connection and try again.</div>`;
+  const check=botCheck(bot,fb,ask);
+  ask.addEventListener("submit",async e=>{e.preventDefault();const proof=check.token();if(!proof)return;
+    send.disabled=true;fb.innerHTML=`<div class="waiting">Sending…</div>`;
+    try{const r=await apiJson("/signin/send",{email:mail.value,turnstile:proof});
+      if(r.ok){fb.innerHTML=`<div class="note">${esc(r.message)}</div>`;enter.hidden=false;code.value="";code.focus();}
+      else fb.innerHTML=`<div class="note">${esc(r.error||"That did not work.")}</div>`;}
+    catch(err){fb.innerHTML=offline;}
+    check.reset();send.disabled=false;});
+  enter.addEventListener("submit",async e=>{e.preventDefault();go.disabled=true;fb2.innerHTML=`<div class="waiting">Checking…</div>`;
+    try{const r=await apiJson("/signin/verify",{email:mail.value,code:code.value});
+      if(r.ok){setToken(r.token);fb2.innerHTML=done();return;}
+      fb2.innerHTML=`<div class="note">${esc(r.error||"That did not work.")}</div>`;}
+    catch(err){fb2.innerHTML=offline;}
+    go.disabled=false;});
+}
+// Paying by PayNow: the Worker files the order and returns the QR code's squares, drawn here as an image
+// the buyer can scan from another screen, or save and open from the photos in the bank app.
+function qrImage(rows){const k=10,q=4,c=document.createElement("canvas");c.width=c.height=(rows.length+2*q)*k;const g=c.getContext("2d");
+  g.fillStyle="#fff";g.fillRect(0,0,c.width,c.height);g.fillStyle="#000";rows.forEach((r,y)=>[...r].forEach((v,x)=>{if(v==="1")g.fillRect((x+q)*k,(y+q)*k,k,k);}));return c.toDataURL("image/png");}
+async function saveQr(url,name){
+  try{const file=new File([await (await fetch(url)).blob()],name,{type:"image/png"});
+    if(matchMedia("(pointer:coarse)").matches&&navigator.canShare&&navigator.canShare({files:[file]}))return await navigator.share({files:[file]});}
+  catch(e){if(e.name==="AbortError")return;}
+  const a=document.createElement("a");a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();
+}
+function showPayment(box,r){
+  box.innerHTML="";const url=qrImage(r.qr),name=`paynow-${r.ref}.png`;
+  box.appendChild(el("div","banner good",`Order ${esc(r.ref)}. Pay ${esc(r.amount)} by PayNow.`));
+  const img=el("img","payqr");img.src=url;img.alt=`PayNow QR code: ${r.amount}, reference ${r.ref}`;img.addEventListener("click",()=>saveQr(url,name));box.appendChild(img);
+  const save=el("button","btn primary","Save QR image");save.type="button";save.addEventListener("click",()=>saveQr(url,name));box.appendChild(save);
+  box.appendChild(el("ol","paysteps","<li><b>On this phone:</b> save the image, open your bank app, and in its QR scanner pick the image from your photos.</li><li><b>On another screen:</b> scan the code with your bank app.</li><li>Check that the amount and reference are filled in, then pay.</li>"));
+  box.appendChild(el("p","note","Your access is usually ready within one day. We email you when it is; then sign in here with that address. If you cannot use the QR code, or hear nothing after paying, <a href=\"contact.html\">contact us</a> with the reference."));
+}
+function orderForm(card,pl){
+  const wrap=el("div"),form=el("form","quizform signform"),f=el("div","field"),lab=el("label",null,"Your email address (access goes to this one, so make sure it is right)"),mail=el("input","namefield");
+  lab.htmlFor="pemail";mail.id="pemail";mail.type="email";mail.autocomplete="email";mail.required=true;f.append(lab,mail);
+  const bot=el("div"),go=el("button","btn primary",`Pay ${money(pl.amount)} by PayNow`),fb=el("div");go.type="submit";form.append(f,bot,go,fb);wrap.appendChild(form);card.appendChild(wrap);
+  const offline=`<div class="note">Could not reach the server. Check your connection and try again.</div>`;
+  const check=botCheck(bot,fb,form);
+  form.addEventListener("submit",async e=>{e.preventDefault();const proof=check.token();if(!proof)return;
+    go.disabled=true;fb.innerHTML=`<div class="waiting">Preparing your QR code…</div>`;
+    try{const r=await apiJson("/order",{plan:pl.id,email:mail.value,turnstile:proof});
+      if(r.ok){showPayment(wrap,r);wrap.scrollIntoView({block:"start"});return;}
+      fb.innerHTML=`<div class="note">${esc(r.error||"That did not work.")}</div>`;}
+    catch(err){fb.innerHTML=offline;}
+    check.reset();go.disabled=false;});
+}
+function showUnlock(id){
+  pushOverlay("course");$(".app").classList.add("browsing");window.scrollTo({top:0});
+  const P=G3.paywall,card=quizCard("Unlock the full course"),unit=id&&CAT[id];
+  const ban=el("div","paybanner");
+  ban.innerHTML=(unit?`<b>${esc(unit.id)} ${esc(unit.title)}</b> is a paid unit. `:"<b>Paid units.</b> ")+`The first units (${esc(P.free.join(", "))}) are free. The rest need paid access.`;
+  card.appendChild(ban);
+  const done=()=>{setTimeout(()=>{location.href=unit?"?u="+unit.id:location.pathname;},600);return `<div class="banner good">Unlocked. Loading the course…</div>`;};
+  if(P.unlocked){const byMail=P.info&&P.info.a;
+    card.appendChild(el("p","note",`Full course unlocked${P.info&&P.info.l?(byMail?", signed in as ":" (")+esc(P.info.l)+(byMail?"":")"):""}${P.info&&P.info.e?", until "+esc(new Date(P.info.e).toLocaleDateString()):""}.`));
+    const rm=el("button","btn",byMail?"Sign out on this device":"Remove the code from this device");rm.type="button";rm.addEventListener("click",async()=>{rm.disabled=true;
+      if(byMail)try{await fetch(P.api+"/signout",{method:"POST",headers:{Authorization:"Bearer "+localStorage.getItem(P.KEY)}});}catch(e){}
+      try{localStorage.removeItem(P.KEY);}catch(e){}location.href=location.pathname;});card.appendChild(rm);}
+  else{
+    if(P.pushed)card.appendChild(el("p","note",`This device was signed out because your access was used on ${P.devices} newer devices. Sign in again to use it here.`));
+    const buy=el("div","buybox");buy.hidden=true;card.appendChild(buy);const bfb=el("div");
+    apiJson("/plans").then(r=>{if(!r.ok||!r.buy||!r.plans.length)return;
+      buy.hidden=false;buy.appendChild(el("h3",null,"Buy full access"));
+      if(r.method==="paynow")buy.appendChild(el("div",null,priceTag(r.plans[0])));
+      const paynow=r.method==="paynow";
+      buy.appendChild(el("p","idxnote",paynow?"Pay by PayNow. Access belongs to your email address, and starts once your payment is confirmed, usually within one day.":"Pay by card or PayNow. Your access belongs to the email address you give when paying, so check it carefully."));
+      buy.appendChild(el("p","idxnote",`<b>No refunds.</b> Buying means you accept the <a href="terms.html">terms of purchase</a>.`));
+      if(paynow){orderForm(buy,r.plans[0]);return;}
+      r.plans.filter(pl=>pl.offer).forEach(pl=>buy.appendChild(el("div",null,priceTag(pl))));
+      r.plans.forEach(pl=>{const b=el("button","btn primary",`${esc(pl.name)} · ${money(pl.amount)}`);b.style.marginTop="12px";b.type="button";
+        b.addEventListener("click",async()=>{b.disabled=true;try{const c=await apiJson("/checkout",{plan:pl.id});if(c.ok){location.href=c.url;return;}bfb.innerHTML=`<div class="note">${esc(c.error)}</div>`;}catch(err){bfb.innerHTML=`<div class="note">Could not start the payment.</div>`;}b.disabled=false;});
+        buy.appendChild(b);buy.appendChild(document.createTextNode(" "));});
+      buy.appendChild(bfb);
+    }).catch(()=>{});
+    const signHead=el("h3",null,"Already bought? Sign in");card.appendChild(signHead);
+    card.appendChild(el("p","idxnote",`Use the email address given when paying. We send it a 6-digit code. Up to ${P.devices} devices can be signed in at a time.`));
+    signInForm(card,done);
+    const form=el("form","quizform");const f=el("div","field");const lab=el("label",null,"Access code");lab.htmlFor="licode";
+    const inp=el("input","namefield");inp.id="licode";inp.placeholder="G3-XXXX-XXXX-XXXX";inp.autocomplete="off";inp.autocapitalize="characters";inp.spellcheck=false;
+    const fb=el("div");f.append(lab,inp);const go=el("button","btn","Unlock with code");go.type="submit";form.append(f,go,fb);
+    card.appendChild(el("h3",null,"Have an access code?"));card.appendChild(form);
+    form.addEventListener("submit",async e=>{e.preventDefault();go.disabled=true;fb.innerHTML=`<div class="waiting">Checking the code…</div>`;
+      try{const r=await apiJson("/redeem",{code:inp.value});
+        if(r.ok){setToken(r.token);fb.innerHTML=done();return;}
+        fb.innerHTML=`<div class="note">${esc(r.error||"That code did not work.")}</div>`;}
+      catch(err){fb.innerHTML=`<div class="note">Could not reach the server. Check your connection and try again.</div>`;}
+      go.disabled=false;});
+  }
+  const ol=unit&&P.outline&&P.outline[unit.id];
+  if(ol){const box=el("div","paywall-outline");box.appendChild(el("p","idxnote","What is in this unit:"));
+    ol.sessions.forEach((se,i)=>{box.appendChild(el("h4",null,`Session ${i+1}: ${esc(se.name)}`));const ul=el("ul");se.steps.forEach(([t,k])=>ul.appendChild(el("li",null,`${esc(t)} <span class="muted">(${esc(k)})</span>`)));box.appendChild(ul);});
+    card.appendChild(box);}
+  card.appendChild(el("p","idxnote",`Schools and tutors who want codes for a class: <a href="contact.html">contact us</a>.`));
+}
+// Back from Stripe: the page address carries the Checkout session; ask the Worker for the code it made.
+async function claimPaid(session){
+  pushOverlay("course");$(".app").classList.add("browsing");window.scrollTo({top:0});
+  const card=quizCard("Thank you"),box=el("div");card.appendChild(box);
+  box.innerHTML=`<div class="waiting">Confirming your payment…</div>`;
+  for(let n=0;n<40;n++){
+    try{const r=await apiJson("/claim?session="+encodeURIComponent(session));
+      if(r.ok){const start=(label)=>{const go=el("button","btn primary",label);go.type="button";go.addEventListener("click",()=>{location.href=location.pathname+(r.token?"":"?unlock=1");});box.appendChild(go);};
+        if(r.token){setToken(r.token);box.innerHTML=`<div class="banner good">Payment received. The full course is unlocked on this device.</div><p>To use another device, sign in with <b>${esc(r.email)}</b>. If that address is wrong, <a href="contact.html">contact us</a> with your payment receipt.</p>`;start("Start learning");}
+        else{box.innerHTML=`<div class="note">Payment received. Sign in with the email address given when paying.</div>`;start("Sign in");}
+        return;}
+      if(!r.pending){box.innerHTML=`<div class="note">${esc(r.error||"Could not check that payment.")} Please contact us with your receipt.</div>`;return;}
+    }catch(e){}
+    box.innerHTML=`<div class="waiting">Waiting for the payment to be confirmed. PayNow can take a minute… (${n+1})</div>`;
+    await new Promise(r=>setTimeout(r,3000));
+  }
+  box.innerHTML=`<div class="note">The payment has not been confirmed yet. Please reload this page in a few minutes, or contact us with your receipt.</div>`;
+}
+const courseBtn=el("button","idxbtn",`<svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Contents`);
+courseBtn.id="coursebtn";courseBtn.type="button";courseBtn.setAttribute("aria-label","Contents: every unit by school term");courseBtn.addEventListener("click",()=>showCourse());$("#weeks").appendChild(courseBtn);
+
+if(G3.paywall.on){
+  const why=el("button",null,"Why this course?");why.id="whylink";why.type="button";why.addEventListener("click",()=>{if(me&&me.name)showWhy();});
+  const wrap=el("span");wrap.id="whywrap";wrap.append(" · ",why);$("#reset").after(wrap);
+}
+if(G3.paywall.on&&!G3.paywall.unlocked&&G3.paywall.paid.length){
+  // on the greeting line, apart from the course navigation
+  const buyBtn=el("button","btn primary buynav","Buy full course");buyBtn.id="buybtn";buyBtn.type="button";
+  buyBtn.addEventListener("click",()=>showUnlock());$("#hello").classList.add("hasbuy");$("#hello").appendChild(buyBtn);
+}
+
+/* ---------- index and search, across every unit ----------
+   Built in the browser from the loaded content: titles, lesson text, code, quiz questions,
+   options and explanations, and syllabus outcome numbers. An empty search shows the contents. */
+const KIND={learn:"Lesson",code:"Exercise",quiz:"Quiz",drill:"Practice",fields:"Predict",sheet:"Spreadsheet",choice:"Predict",flow:"Flowchart",checklist:"Check-in"};
+const plainText=h=>{const d=document.createElement("div");d.innerHTML=h||"";
+  d.querySelectorAll("p,li,td,th,tr,div,br,h1,h2,h3,h4,pre").forEach(n=>n.after(" "));  // keep words in cells and items apart
+  return d.textContent.replace(/\s+/g," ").trim();};
+let SEARCH=null;
+function searchIndex(){
+  if(SEARCH)return SEARCH;
+  SEARCH=[];
+  UNITS.forEach(u=>u.sessions.forEach((se,si)=>se.steps.forEach(st=>{
+    const parts=[st.body,st.prompt,st.after,st.why,st.end,st.tick].map(plainText);
+    [st.example&&st.example.code,st.starter,st.code].forEach(c=>{if(c)parts.push(c);});
+    if(st.type==="sheet"){parts.push(Object.values(st.cells).filter(v=>typeof v==="string").join(" "),...st.tasks.map(t=>plainText(t.label)));}
+    (st.items||[]).forEach(it=>{if(typeof it==="string")parts.push(it);else parts.push(it.label||"",plainText(it.q),...(it.o||[]).map(plainText),plainText(it.w));});
+    if(st.type==="drill")try{st.make(G3.rng(1)).forEach(it=>parts.push(it.answer!=null?plainText(it.ask):it.code));}catch(e){}
+    parts.push(...(st.outcomes||[]));
+    SEARCH.push({id:st.id,u:u.id,unit:u.short,s:si,session:se.name,title:st.title,kind:KIND[st.type]||st.type,optional:!!st.optional,
+      text:parts.filter(Boolean).join(" \u00b7 "),titleL:st.title.toLowerCase(),outcomes:st.outcomes||[]});
+  })));
+  SEARCH.forEach(e=>{e.textL=e.text.toLowerCase();});
+  return SEARCH;
+}
+/* The syllabus in search. content/syllabus_text.js holds the official wording as page-tagged
+   passages (built from the PDF by tools/build_syllabus_text.py); content/syllabus.js adds our own
+   search words for each outcome, and ideas the syllabus does NOT list (tuples...), each with a note.
+   Passages are ranked with BM25. An optional Ask box sends the question and the ids of the top
+   passages to server/ask.py, which answers from those passages with a local model. */
+const SYL=G3.syllabus||{outcomes:[],notListed:[],modules:{}};
+const PASS=(G3.syllabusText||{passages:[]}).passages;
+const wordHay=t=>" "+t.toLowerCase().replace(/[(),/:;]/g," ").replace(/\s+/g," ")+" ";
+const SYL_NO=SYL.notListed.map(([term,also,note])=>({term,note,hay:wordHay(term+" "+also)}));
+const STOP=new Set(["is","in","are","the","a","an","does","do","syllabus","of","on","there","any","about","what","which","how","can","i","we","it","to","for","be","use","used","using"]);
+const termForms=t=>{const f=[t];if(t.length>3&&t.endsWith("es"))f.push(t.slice(0,-2));if(t.length>3&&t.endsWith("s"))f.push(t.slice(0,-1));return f;};
+const hasTerm=(hay,t)=>termForms(t).some(f=>hay.includes(f));
+const hasWord=(hay,t)=>termForms(t).some(f=>hay.includes(" "+f));
+const stem=t=>/ies$/.test(t)&&t.length>4?t.slice(0,-3)+"y":/(s|x|ch|sh)es$/.test(t)?t.slice(0,-2):/[^s]s$/.test(t)&&t.length>3?t.slice(0,-1):t;
+const toks=s=>(String(s).toLowerCase().match(/[a-z0-9]+(?:\.[a-z0-9]+)*/g)||[]).map(stem);
+const BM={docs:[],df:{},avg:1};
+(()=>{const keys={};SYL.outcomes.forEach(([id,sum,k])=>{keys[id]=sum+" "+k;});
+  PASS.forEach(p=>{const tf={};let n=0;
+    toks(p.id+" "+p.title+" "+p.text+" "+(keys[p.id]||"")).forEach(t=>{tf[t]=(tf[t]||0)+1;n++;});
+    Object.keys(tf).forEach(t=>{BM.df[t]=(BM.df[t]||0)+1;});BM.docs.push({p,tf,n});});
+  BM.avg=BM.docs.reduce((a,d)=>a+d.n,0)/(BM.docs.length||1);})();
+function sylSearch(terms){
+  const qt=[...new Set(terms.flatMap(toks))],N=BM.docs.length;
+  const scored=BM.docs.map(d=>{let sc=0;for(const t of qt){const f=d.tf[t];if(!f)continue;
+      const idf=Math.log(1+(N-BM.df[t]+.5)/(BM.df[t]+.5));sc+=idf*f*2.2/(f+1.2*(.25+.75*d.n/BM.avg));}
+    if(d.p.id===terms.join(" "))sc+=100;
+    if(terms.length>1&&d.p.title.toLowerCase().includes(terms.join(" ")))sc+=5;return {p:d.p,sc};}).filter(x=>x.sc>0).sort((a,b)=>b.sc-a.sc);
+  const top=scored.length?scored[0].sc:0;
+  return scored.filter(x=>x.sc>=top*.35).slice(0,6).map(x=>x.p);
+}
+const isOutcome=id=>/^\d\.\d\.\d+$/.test(id);
+let ASK=null;  // the Ask box shows only when server/ask.py reports a model (never when opened as a file)
+const askHealth=()=>ASK||(ASK=fetch("api/health",{cache:"no-store"}).then(r=>r.ok?r.json():{llm:false}).catch(()=>({llm:false})));
+function coverage(){const c={};searchIndex().forEach(e=>e.outcomes.forEach(o=>(c[o]=c[o]||[]).push(e)));return c;}
+function storeOf(id){if(id===UNIT.id)return store;try{return JSON.parse(ls.get(unitKey(id,me.id))||"{}");}catch(e){return {};}}
+function doneMap(){const all={};if(!me)return all;UNITS.forEach(u=>Object.assign(all,storeOf(u.id).done||{}));return all;}
+const markTerms=(text,terms)=>{ // find matches in the raw text, escape afterwards
+  terms=terms.flatMap(termForms);
+  const low=text.toLowerCase(),hit=new Uint8Array(text.length);
+  terms.forEach(t=>{for(let i=low.indexOf(t);t&&i>=0;i=low.indexOf(t,i+t.length))hit.fill(1,i,i+t.length);});
+  let out="",open=false;
+  for(let k=0;k<text.length;k++){if(hit[k]!==+open){out+=open?"</mark>":"<mark>";open=!open;}out+=esc(text[k]);}
+  return out+(open?"</mark>":"");};
+function snippet(e,terms){
+  terms=terms.flatMap(termForms);
+  const at=Math.min(...terms.map(t=>{const i=e.textL.indexOf(t);return i<0?Infinity:i;}));
+  if(!isFinite(at))return "";
+  const a=Math.max(0,at-50),b=Math.min(e.text.length,at+90);
+  return (a?"\u2026":"")+markTerms(e.text.slice(a,b),terms)+(b<e.text.length?"\u2026":"");
+}
+function showIndex(q0,push){
+  if(typeof q0!=="string")q0="";if(push!==false)pushOverlay("index",{q:q0});
+  $(".app").classList.add("browsing");stage.innerHTML="";window.scrollTo({top:0});
+  const card=el("section","step");
+  const top=el("div","idxtop");const h=el("h2",null,"Index");top.appendChild(h);
+  const close=el("button","btn ghost","Close");close.type="button";close.addEventListener("click",closeIndex);top.appendChild(close);
+  card.appendChild(top);
+  const lab=el("label",null,"Search the course and the syllabus");lab.htmlFor="idxq";lab.className="idxlabel";
+  const q=el("input","namefield");q.type="search";q.id="idxq";q.autocomplete="off";q.placeholder="e.g. split, tuple, VLOOKUP or 2.3.12";q.setAttribute("autocapitalize","off");
+  const count=el("p","idxcount");count.setAttribute("aria-live","polite");
+  const list=el("div","idxlist");
+  card.append(lab,q,count,list);stage.appendChild(card);
+  const done=doneMap();
+  const row=(e,html)=>{const b=el("button","idxrow"+(done[e.id]?" done":""));b.type="button";
+    b.innerHTML=`<span class="idxmeta">${esc(e.kind)}${e.optional?" \u00b7 optional":""}${done[e.id]?' \u00b7 <span class="tick">done</span>':""}</span>${html}`;
+    b.addEventListener("click",()=>{closeIndex(true);jumpTo(e.id);});return b;};
+  const cover=coverage();
+  const coverLinks=(id,terms)=>{let steps=cover[id]||[];const where=el("div","idxcover");
+    if(terms){const rel=e=>terms.every(t=>hasTerm(e.titleL,t)||hasTerm(e.textL,t));steps=[...steps.filter(rel),...steps.filter(e=>!rel(e))];}
+    if(steps.length){where.appendChild(el("span",null,"In this course: "));const k=terms?4:6;
+      steps.slice(0,k).forEach(e=>{const b=el("button","idxlink",`${esc(e.u)} · ${esc(e.title)}`);b.type="button";
+        b.addEventListener("click",()=>{closeIndex(true);jumpTo(e.id);});where.appendChild(b);});
+      if(steps.length>k)where.appendChild(el("span",null,` and ${steps.length-k} more`));}
+    else where.textContent="Not covered in this course yet.";
+    return where;};
+  const passCard=(p,terms)=>{const d=el("div","idxsyl");d.id="syl-"+p.id;const o=isOutcome(p.id);
+    d.innerHTML=`<span class="idxmeta">${o?"Syllabus "+esc(p.id)+" · ":""}page ${p.page}</span><span class="idxwhere">${esc(p.title)}</span>`+
+      `<div class="sylquote${o?"":" table"}">${terms?markTerms(p.text,terms):esc(p.text)}</div>`;
+    if(o)d.appendChild(coverLinks(p.id,terms));return d;};
+  const noCard=(n,terms)=>{const d=el("div","idxsyl no");
+    d.innerHTML=`<span class="idxmeta">Not in the syllabus</span><span class="idxtitle">${markTerms(n.term,terms)}</span><span class="idxsnip">${esc(n.note)}</span>`;return d;};
+  const source=()=>el("p","idxnote",`Quoted from the official syllabus: ${esc((G3.syllabusText||{}).source||"SEAB 7155")}`);
+  const askBox=(question,ids)=>{const box=el("div","askbox");box.hidden=true;
+    askHealth().then(h=>{if(!h.llm)return;box.hidden=false;
+      const b=el("button","btn",`Ask the syllabus: “${esc(question)}”`);b.type="button";box.appendChild(b);
+      b.addEventListener("click",async()=>{b.disabled=true;const out=el("div","askanswer","Reading the syllabus…");out.setAttribute("aria-live","polite");box.appendChild(out);
+        try{const r=await fetch("api/ask",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({question,passages:ids})});
+          const j=await r.json();if(!r.ok)throw new Error(j.error||r.status);
+          out.innerHTML=esc(j.answer.replace(/\*\*/g,"")).replace(/\n+/g,"<br>").replace(/\[([\w.-]+)\]/g,(m,id)=>
+            j.cited.includes(id)?`<button type="button" class="idxlink cite" data-id="${esc(id)}">${esc(id)}</button>`:m)+
+            `<span class="idxnote">Written by an AI model from the syllabus passages below. Check them before relying on it.</span>`;
+          j.cited.filter(id=>!document.getElementById("syl-"+id)).forEach(id=>{const p=PASS.find(x=>x.id===id);if(p)box.appendChild(passCard(p));});
+          out.querySelectorAll(".cite").forEach(c=>c.addEventListener("click",()=>{const t=document.getElementById("syl-"+c.dataset.id);
+            if(t){t.scrollIntoView({behavior:"smooth",block:"center"});t.classList.add("flash");setTimeout(()=>t.classList.remove("flash"),1200);}}));
+        }catch(e){out.textContent=`No answer this time (${e.message}). The passages below are still the syllabus's own words.`;b.disabled=false;}
+      });});
+    return box;};
+  const draw=()=>{
+    let terms=q.value.toLowerCase().split(/\s+/).filter(Boolean);list.innerHTML="";
+    if(terms.some(t=>!STOP.has(t)))terms=terms.filter(t=>!STOP.has(t));
+    if(!terms.length){
+      count.textContent="Everything in the course. Type to search.";
+      let lastU=null,lastS=null;
+      searchIndex().forEach(e=>{
+        if(e.u!==lastU){list.appendChild(el("h3","idxweek",`${esc(e.u)} · ${esc(e.unit)}`));lastU=e.u;lastS=null;}
+        if(e.s!==lastS){list.appendChild(el("div","idxsession",`Session ${e.s+1}: ${esc(e.session)}`));lastS=e.s;}
+        list.appendChild(row(e,`<span class="idxtitle">${esc(e.title)}</span>`));
+      });
+      const outs=PASS.filter(p=>isOutcome(p.id)),n=outs.filter(p=>cover[p.id]).length;
+      list.appendChild(el("h3","idxweek","Syllabus map"));
+      list.appendChild(el("p","idxnote",`This course so far practises ${n} of the ${outs.length} learning outcomes.`));
+      let lastM=null;
+      outs.forEach(p=>{if(p.id[0]!==lastM){list.appendChild(el("div","idxsession",`Module ${p.id[0]}: ${esc(SYL.modules[p.id[0]]||"")}`));lastM=p.id[0];}
+        list.appendChild(passCard(p));});
+      list.appendChild(source());
+      return;
+    }
+    const hits=searchIndex().map((e,order)=>{let score=0;
+      for(const t of terms){const inTitle=hasTerm(e.titleL,t);if(!inTitle&&!hasTerm(e.textL,t))return null;score+=inTitle?10:1;}
+      return {e,score,order};}).filter(Boolean).sort((a,b)=>b.score-a.score||a.order-b.order);
+    const sylHits=sylSearch(terms);
+    const noHits=SYL_NO.filter(n=>terms.every(t=>hasWord(n.hay,t)));
+    const parts=[];
+    if(noHits.length)parts.push(`${noHits.length} not in the syllabus`);
+    if(sylHits.length)parts.push(`${sylHits.length} syllabus passage${sylHits.length===1?"":"s"}`);
+    if(hits.length)parts.push(`${hits.length} course step${hits.length===1?"":"s"}`);
+    count.textContent=parts.length?parts.join(" · "):"Nothing matches, in the course or the syllabus. Try a shorter word.";
+    list.appendChild(askBox(q.value.trim(),sylHits.map(p=>p.id)));
+    if(sylHits.length||noHits.length){
+      list.appendChild(el("h3","idxweek","Syllabus"));
+      noHits.forEach(n=>list.appendChild(noCard(n,terms)));
+      sylHits.forEach(p=>list.appendChild(passCard(p,terms)));
+      if(sylHits.length)list.appendChild(source());
+      if(hits.length)list.appendChild(el("h3","idxweek","In the course"));
+    }
+    hits.slice(0,40).forEach(({e})=>{
+      list.appendChild(row(e,`<span class="idxtitle">${markTerms(e.title,terms)}</span><span class="idxwhere">${esc(e.u)} ${esc(e.unit)} · Session ${e.s+1}: ${esc(e.session)}</span><span class="idxsnip">${snippet(e,terms)}</span>`));
+    });
+  };
+  q.value=q0;
+  q.addEventListener("input",()=>{draw();if(viewIs("index"))history.replaceState({...history.state,q:q.value},"");});
+  q.addEventListener("keydown",e=>{if(e.key==="Enter"){const first=list.querySelector(".idxrow");if(first)first.click();}});
+  draw();q.focus();
+}
+function closeIndex(quiet){if(quiet===true)$(".app").classList.remove("browsing");else leaveOverlay();}
+/* ---------- quick quiz: a short mixed quiz on what the student has covered, any time ----------
+   The pool: quiz questions and predict-the-output choices from the chosen units, plus fresh items
+   from their drills (answers worked out by running Python, as in the drills). Nothing is marked
+   until the end. Results group by syllabus outcome and link to the lessons for weak ones.
+   Questions answered wrong come back in later quizzes until answered right. The history stays on
+   this device under g3-quiz@<profile id>, like progress, and goes into Save to file. */
+const quizKey=()=>`g3-quiz@${me.id}`;
+function quizHist(){try{const h=JSON.parse(ls.get(quizKey())||"{}");return {miss:h.miss||{},log:h.log||[]};}catch(e){return {miss:{},log:[]};}}
+const saveQuizHist=h=>ls.set(quizKey(),JSON.stringify(h));
+// The last session of a unit with any step done: "what I've done so far" goes up to there.
+function reachedSession(u){const d=storeOf(u.id).done||{};let last=-1;u.sessions.forEach((se,si)=>{if(se.steps.some(st=>d[st.id]))last=si;});return last;}
+function quizPool(ids,doneOnly){
+  const pool=[];
+  UNITS.filter(u=>ids.includes(u.id)).forEach(u=>{
+    const upto=doneOnly?reachedSession(u):u.sessions.length-1;
+    u.sessions.forEach((se,si)=>{if(si>upto)return;se.steps.forEach(st=>{
+      const base={tags:st.outcomes||[],u:u.id,from:st.title,r:(st.review||[])[0],topic:st.topic||st.title};
+      if(st.type==="quiz")st.items.forEach((it,k)=>pool.push({...base,key:`${st.id}#${k}`,kind:"mcq",q:it.q,o:it.o,a:it.a,w:it.w,r:it.r||base.r,topic:it.t||base.topic}));
+      else if(st.type==="choice")pool.push({...base,key:st.id,kind:"mcq",q:st.prompt,code:st.code,o:st.options,plain:true,a:st.answer,w:st.why});
+      else if(st.type==="drill")pool.push({...base,key:st.id,kind:"drill",st});
+    });});
+  });
+  return pool;
+}
+const shuffle=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
+// About 40% drill items when there are drills; questions missed last time go first.
+function pickQuestions(pool,n,miss){
+  const missedFirst=a=>shuffle(a).sort((p,q)=>(miss[q.key]?1:0)-(miss[p.key]?1:0));
+  const mcq=missedFirst(pool.filter(p=>p.kind==="mcq")),drills=pool.filter(p=>p.kind==="drill");
+  let nd=drills.length?Math.min(n,Math.max(1,Math.round(n*.4))):0;
+  const take=mcq.slice(0,n-nd);nd=n-take.length;
+  const out=[...take];
+  const order=missedFirst(drills);  // each drill in turn, missed ones first
+  for(let k=0;k<nd&&drills.length;k++){
+    const d=order[k%order.length];
+    const items=d.st.make(G3.rng(1+Math.floor(Math.random()*2147483646)));
+    const it=items[Math.floor(Math.random()*items.length)];
+    if(it.answer!=null)out.push({...d,kind:"ask",ask:it.ask,expect:it.answer,as:it.as,how:it.how,form:it.form});
+    else out.push({...d,kind:it.solution!=null?"blank":"predict",code:it.code,ask:it.ask,pick:it.pick,solution:it.solution});
+  }
+  return shuffle(out);
+}
+let QUIZ=null;  // the quiz in progress: {qs, i, answers, spent, mark, timer, units, done}
+// Time on each question: counted only while it is on screen (not while the quiz is closed or the
+// tab is hidden), added up over visits when the student goes back to it.
+function quizClock(){const Q=QUIZ;if(Q&&Q.mark!=null){Q.spent[Q.i]+=Date.now()-Q.mark;Q.mark=null;}}
+const quizMs=Q=>Q.spent.reduce((a,b)=>a+b,0)+(Q.mark!=null?Date.now()-Q.mark:0);
+const fmtSecs=s=>{s=Math.round(s);return s>=60?`${Math.floor(s/60)} min ${s%60} s`:`${s} s`;};
+function showQuiz(push){
+  if(push!==false)pushOverlay("quiz");
+  $(".app").classList.add("browsing");window.scrollTo({top:0});
+  if(QUIZ&&!QUIZ.done)return drawQuestion();
+  if(QUIZ&&QUIZ.done)return drawResults();
+  drawQuizSetup();
+}
+function quizCard(title){
+  stage.innerHTML="";const card=el("section","step");
+  const top=el("div","idxtop");top.appendChild(el("h2",null,esc(title)));
+  const close=el("button","btn ghost","Close");close.type="button";close.addEventListener("click",()=>leaveOverlay());top.appendChild(close);
+  card.appendChild(top);stage.appendChild(card);return card;
+}
+function drawQuizSetup(note){
+  const card=quizCard("Quick quiz");
+  card.appendChild(el("p",null,"A short mixed quiz on what you have covered. Answer every question, then see what you got right, topic by topic. Take one whenever you like: the questions change each time."));
+  const h=quizHist(),last=h.log[h.log.length-1];
+  if(last)card.appendChild(el("p","idxnote",`Last quiz: ${last.n} out of ${last.of}, ${new Date(last.t).toLocaleDateString()}.${Object.keys(h.miss).length?` ${Object.keys(h.miss).length} question${Object.keys(h.miss).length===1?"":"s"} you missed before will come back.`:""}`));
+  const T=PATHWAY.terms,term=Math.min(Math.max(0,me.term||0),T.length-1);
+  const termUnits=T[term].units.filter(id=>BUILT[id]);
+  const form=el("form","quizform");
+  const scope=el("fieldset","checks");scope.appendChild(el("legend",null,"Questions from"));
+  const radio=(v,label,checked)=>{const l=el("label");const r=el("input");r.type="radio";r.name="qscope";r.value=v;r.checked=checked;l.append(r,document.createTextNode(label));scope.appendChild(l);return r;};
+  radio("done","What I have done so far",true);
+  radio("term",`This term (${T[term].label}${termUnits.length?": "+termUnits.join(", "):", nothing built yet"})`,false);
+  radio("pick","Units I choose, for example for a test",false);
+  const picks=el("div","checks quizunits");picks.hidden=true;
+  UNITS.forEach(u=>{const l=el("label");const c=el("input");c.type="checkbox";c.value=u.id;l.append(c,document.createTextNode(`${u.id} ${u.title}`));picks.appendChild(l);});
+  // Shortcuts: pick many units in one tap.
+  const bar=el("div","btns quizshort");bar.hidden=true;
+  const setUnits=test=>picks.querySelectorAll("input").forEach(c=>{c.checked=test(CAT[c.value]);});
+  [["All",()=>true],["None",()=>false],["This term",u=>termUnits.includes(u.id)],
+   ["Python",u=>u.strand==="py"],["Spreadsheets",u=>u.strand==="ss"],["Theory",u=>u.strand==="th"]].forEach(([name,test])=>{
+    const b=el("button","btn ghost",name);b.type="button";b.addEventListener("click",()=>setUnits(test));bar.appendChild(b);});
+  scope.append(bar,picks);
+  scope.addEventListener("change",()=>{const on=form.qscope.value==="pick";picks.hidden=bar.hidden=!on;});
+  const len=el("div","field");const ll=el("label",null,"How many questions");ll.htmlFor="qlen";
+  const sel=el("select","namefield");sel.id="qlen";[5,10,15].forEach(n=>{const o=el("option",null,String(n));o.value=n;if(n===10)o.selected=true;sel.appendChild(o);});
+  len.append(ll,sel);
+  const tl=el("label");const tc=el("input");tc.type="checkbox";tc.id="qtimer";tl.append(tc,document.createTextNode("Show a timer (exam practice)"));
+  const tbox=el("div","checks");tbox.appendChild(tl);
+  const fb=el("div");if(note)fb.innerHTML=`<div class="note">${esc(note)}</div>`;
+  const bb=el("div","btns");const go=el("button","btn primary","Start quiz");go.type="submit";bb.appendChild(go);
+  form.append(scope,len,tbox,bb,fb);card.appendChild(form);
+  form.addEventListener("submit",async e=>{e.preventDefault();
+    const how=form.qscope.value;
+    const ids=how==="term"?termUnits:how==="pick"?[...picks.querySelectorAll("input:checked")].map(c=>c.value):UNITS.map(u=>u.id);
+    if(!ids.length){fb.innerHTML=`<div class="note">${how==="pick"?"Tick at least one unit.":"No units for this term are built yet. Pick units instead."}</div>`;return;}
+    let pool=quizPool(ids,how==="done");
+    if(!pool.length){fb.innerHTML=`<div class="note">${how==="done"?"Do a few steps first, or choose units to be quizzed on.":"No questions in those units yet."}</div>`;return;}
+    go.disabled=true;fb.innerHTML=(!pyReady&&!pyFailed&&pool.some(p=>p.kind==="drill"&&p.st.make(G3.rng(1)).some(it=>it.answer==null)))?`<div class="waiting">Preparing questions. Python is still starting up…</div>`:"";
+    const n=+sel.value;let qs=pickQuestions(pool,n,quizHist().miss);
+    // drill answers come from running the code; without Python, keep the multiple-choice ones
+    for(const q of qs)if(q.kind==="predict"||q.kind==="blank"){const r=await runPy(q.solution!=null?q.code.replace("__",q.solution):q.code,[],[]);q.expect=r&&!r.err?pickOut(q,outText(r)):null;}
+    qs=qs.filter(q=>q.kind==="mcq"||q.expect!=null);
+    if(!qs.length){go.disabled=false;fb.innerHTML=`<div class="note">Python is unavailable, so the practice questions cannot be checked. Try again in a moment.</div>`;return;}
+    QUIZ={qs,i:0,answers:qs.map(()=>null),spent:qs.map(()=>0),mark:null,timer:tc.checked,units:ids};
+    drawQuestion();
+  });
+}
+let quizTick=null;
+function drawQuestion(){
+  clearInterval(quizTick);
+  const Q=QUIZ,q=Q.qs[Q.i];
+  const card=quizCard("Quick quiz");
+  const bar=el("p","eyebrow",`Question ${Q.i+1} of ${Q.qs.length}`);card.appendChild(bar);
+  const t=el("span","quiztime");if(Q.timer)bar.append(" · ",t);
+  const draw=()=>{const s=Math.floor(quizMs(Q)/1000);t.textContent=`${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`;};
+  Q.mark=document.hidden?null:Date.now();draw();
+  quizTick=setInterval(()=>{if(!bar.isConnected||Q.done){quizClock();return clearInterval(quizTick);}
+    if(document.hidden)quizClock();else if(Q.mark==null)Q.mark=Date.now();if(Q.timer)draw();},500);
+  const box=el("div","qbox");
+  if(q.kind==="mcq"){
+    box.appendChild(el("div","qtext",q.q));
+    if(q.code){const t=el("div","term");t.innerHTML="<pre style=\"margin:0\"></pre>";t.firstChild.textContent=q.code;box.appendChild(t);}
+    const ch=el("div","choices");
+    q.o.forEach((o,j)=>{const l=el("label");const r=el("input");r.type="radio";r.name="quizq";r.value=j;r.checked=Q.answers[Q.i]===j;
+      r.addEventListener("change",()=>{Q.answers[Q.i]=j;});const s=el("span");if(q.plain)s.textContent=o;else s.innerHTML=o;l.append(r,s);ch.appendChild(l);});
+    box.appendChild(ch);
+  }else{
+    box.appendChild(el("div","qtext",q.kind==="ask"?q.ask:esc(q.ask)));
+    if(q.kind!=="ask"){const code=el("pre","snip");code.textContent=q.code;box.appendChild(code);}
+    if(q.kind==="blank"){const t=el("div","target");t.innerHTML=`It prints:<pre class="snip"></pre>`;t.querySelector("pre").textContent=q.expect;box.appendChild(t);}
+    const f=el("div","field");const lab=el("label",null,q.kind==="blank"?"The blank":"Your answer");lab.htmlFor="quizin";
+    const inp=el("input");inp.type="text";inp.id="quizin";inp.autocomplete="off";inp.setAttribute("autocapitalize","off");inp.value=Q.answers[Q.i]||"";
+    inp.addEventListener("input",()=>{Q.answers[Q.i]=inp.value;});
+    inp.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();nx.click();}});
+    f.append(lab,inp);box.appendChild(f);ttCells(box,inp);
+  }
+  card.appendChild(box);
+  const last=Q.i===Q.qs.length-1;
+  const bb=el("div","btns");
+  const bk=el("button","btn ghost","Back");bk.type="button";bk.disabled=Q.i===0;bk.addEventListener("click",()=>{quizClock();Q.i--;drawQuestion();});
+  const nx=el("button","btn primary",last?"Finish":"Next");nx.type="button";
+  const quit=el("button","linkbtn","Quit this quiz");quit.type="button";quit.addEventListener("click",()=>{quizClock();QUIZ=null;clearInterval(quizTick);drawQuizSetup();});
+  const fb=el("div");
+  nx.addEventListener("click",async()=>{
+    if(!last){quizClock();Q.i++;drawQuestion();window.scrollTo({top:0});return;}
+    const left=Q.answers.filter(a=>a==null||a==="").length;
+    if(left&&!Q.sure){Q.sure=true;fb.innerHTML=`<div class="note">${left} question${left===1?" is":"s are"} not answered. Press Finish again to mark it anyway.</div>`;return;}
+    nx.disabled=true;await markQuiz();drawResults();window.scrollTo({top:0});
+  });
+  bb.append(bk,nx);card.append(bb,fb,quit);
+  card.querySelectorAll("pre").forEach(numberLines);
+  const first=card.querySelector("#quizin,input[name=quizq]");if(first&&q.kind!=="mcq")first.focus();
+}
+async function markQuiz(){
+  const Q=QUIZ;quizClock();clearInterval(quizTick);Q.secs=Math.round(quizMs(Q)/1000);Q.t=Date.now();
+  Q.qs.forEach((q,k)=>{q.secs=Math.round(Q.spent[k]/100)/10;});
+  for(let k=0;k<Q.qs.length;k++){const q=Q.qs[k],v=Q.answers[k];
+    if(v==null||v===""){q.good=false;q.said="(no answer)";continue;}
+    if(q.kind==="mcq"){q.good=v===q.a;q.said=v;continue;}
+    q.said=String(v).trim();
+    if(q.kind==="predict"){q.good=normAns(v)===normAns(q.expect);continue;}
+    if(q.kind==="ask"){q.good=G3.same({as:q.as,answer:q.expect,form:q.form},v);continue;}
+    if(!/^-?\d+$/.test(q.said)){q.good=false;continue;}
+    const r=await runPy(q.code.replace("__",q.said),[],[]);q.good=!!r&&!r.err&&pickOut(q,outText(r))===q.expect;
+  }
+  const h=quizHist();
+  Q.qs.forEach(q=>{if(q.good)delete h.miss[q.key];else h.miss[q.key]=true;});
+  const n=Q.qs.filter(q=>q.good).length;
+  const outcomes={};Q.qs.forEach(q=>q.tags.forEach(t=>{const b=outcomes[t]=outcomes[t]||[0,0];b[1]++;if(q.good)b[0]++;}));
+  // The full record: each question by its key (multiple choice is looked up in the content when
+  // shown again), drill items with their generated code; what was said, right or not, the topic
+  // and the seconds spent on it. About 1 KB a quiz; the last 100 are kept.
+  const qs=Q.qs.map(q=>{const r={k:q.key,t:q.topic,said:q.said,good:q.good,s:q.secs};
+    if(q.kind==="ask")Object.assign(r,{kind:"ask",ask:q.ask,expect:q.expect,as:q.as,how:q.how});
+    else if(q.kind!=="mcq")Object.assign(r,{kind:q.kind,code:q.code,ask:q.ask,pick:q.pick,solution:q.solution,expect:q.expect});return r;});
+  h.log.push({t:Q.t,n,of:Q.qs.length,secs:Q.secs,timer:Q.timer,units:Q.units,outcomes,qs});h.log=h.log.slice(-100);
+  saveQuizHist(h);Q.done=true;
+}
+// A stored quiz back into questions: multiple-choice items are looked up by key in the content.
+function quizFromLog(e){
+  const all={};quizPool(UNITS.map(u=>u.id),false).forEach(p=>{all[p.key]=p;});
+  const qs=(e.qs||[]).map(r=>{const p=all[r.k]||{tags:[],u:"?",from:"a question no longer in the course",key:r.k,kind:r.kind||"gone"};
+    return {...p,...(r.kind?{kind:r.kind,code:r.code,ask:r.ask,pick:r.pick,solution:r.solution,expect:r.expect,as:r.as,how:r.how}:{}),topic:r.t||p.topic,said:r.said,good:r.good,secs:r.s};});
+  return {qs,secs:e.secs,t:e.t,past:true};
+}
+function showPastQuiz(t,push){
+  const e=quizHist().log.find(x=>x.t===t);
+  if(!e||!e.qs)return showProgress(push);
+  if(push!==false)pushOverlay("pastquiz",{t});
+  $(".app").classList.add("browsing");window.scrollTo({top:0});drawResults(quizFromLog(e));
+}
+function drawResults(R=QUIZ){
+  const Q=R,n=Q.qs.filter(q=>q.good).length;
+  const card=quizCard(Q.past?`Quiz of ${new Date(Q.t).toLocaleString(undefined,{day:"numeric",month:"short",hour:"numeric",minute:"2-digit"})}`:"Quiz results");
+  card.appendChild(el("div",`banner${n===Q.qs.length?" good":""}`,`${Q.past?"Scored":"You scored"} ${n} out of ${Q.qs.length}${Q.secs!=null?` in ${fmtSecs(Q.secs)}`:""}.`));
+  // by syllabus outcome, weakest first
+  const by={};Q.qs.forEach(q=>(q.tags.length?q.tags:["other"]).forEach(t=>{const b=by[t]=by[t]||{ok:0,of:0,r:new Set()};b.of++;if(q.good)b.ok++;else if(q.r)b.r.add(q.r);}));
+  const sum=Object.fromEntries(SYL.outcomes.map(([id,s])=>[id,s]));
+  const rows=Object.entries(by).sort((a,b)=>a[1].ok/a[1].of-b[1].ok/b[1].of||a[0].localeCompare(b[0],undefined,{numeric:true}));
+  card.appendChild(el("h3","idxweek","By syllabus topic"));
+  const cover=coverage(),tbl=el("div","quizout");
+  rows.forEach(([id,b])=>{const row=el("div","quizrow"+(b.ok===b.of?" ok":""));
+    row.innerHTML=`<span class="quizscore">${b.ok}/${b.of}</span><span><b class="oid">${esc(id==="other"?"":id)}</b> ${esc(sum[id]||"Other questions")}</span>`;
+    if(b.ok<b.of){
+      const lessons=[...b.r,...(cover[id]||[]).filter(e=>e.kind==="Lesson").map(e=>e.id)].filter((x,k,a)=>a.indexOf(x)===k&&STEP_INDEX[x]).slice(0,2);
+      if(lessons.length){const w=el("div","review");w.appendChild(document.createTextNode("Go over: "));
+        lessons.forEach((id,k)=>{if(k)w.appendChild(document.createTextNode(" · "));const a=el("button","linkbtn");a.type="button";a.textContent=STEP_INDEX[id].title+(STEP_INDEX[id].u!==UNIT.id?` (unit ${STEP_INDEX[id].u})`:"");
+          a.addEventListener("click",()=>{$(".app").classList.remove("browsing");jumpTo(id);});w.appendChild(a);});
+        row.appendChild(w);}}
+    tbl.appendChild(row);});
+  card.appendChild(tbl);
+  card.appendChild(el("h3","idxweek","Your answers"));
+  Q.qs.forEach((q,k)=>{const box=el("div","qbox");box.style.margin="0 0 14px";
+    if(q.kind==="gone"){box.appendChild(el("div","res",`<b>${k+1}.</b> ${q.good?"Correct":"Not quite"}. This question has since changed in the course.<span class="idxmeta">${esc(q.topic||"")}${q.secs!=null?" · "+fmtSecs(q.secs):""}</span>`));card.appendChild(box);return;}
+    if(q.kind==="mcq"){box.appendChild(el("div","qtext",`<b>${k+1}.</b> ${q.q}`));
+      if(q.code){const t=el("div","term");t.innerHTML="<pre style=\"margin:0\"></pre>";t.firstChild.textContent=q.code;box.appendChild(t);}}
+    else if(q.kind==="ask")box.appendChild(el("div","qtext",`<b>${k+1}.</b> ${q.ask}`));
+    else{box.appendChild(el("div","qtext",`<b>${k+1}.</b> ${esc(q.ask)}`));const c=el("pre","snip");c.textContent=q.code;box.appendChild(c);}
+    const opt=j=>q.plain?esc(q.o[j]):q.o[j];
+    const said=q.kind==="mcq"?(typeof q.said==="number"?opt(q.said):esc(q.said)):esc(q.said);
+    const right=q.kind==="mcq"?opt(q.a):esc(q.kind==="blank"?q.solution:q.expect);
+    box.appendChild(el("div",`res ${q.good?"pass":"fail"}`,`<span class="tag">${q.good?"Correct":"Not quite"}</span>You said <b>${said}</b>.${q.good?"":` The answer is <b>${right}</b>${q.kind==="blank"?" (or any number that prints the same)":""}.${q.how?" "+q.how:""}`} ${q.w||""}<span class="idxmeta"><span class="qtopic">${esc(q.topic||"")}</span>${q.secs!=null?` · ${fmtSecs(q.secs)}`:""} · From ${esc(q.u)}: ${esc(q.from)}</span>`));
+    card.appendChild(box);});
+  if(Q.past)return card.querySelectorAll("pre").forEach(numberLines);
+  const bb=el("div","btns");
+  const again=el("button","btn primary","New quiz");again.type="button";again.addEventListener("click",()=>{QUIZ=null;drawQuizSetup();window.scrollTo({top:0});});
+  bb.appendChild(again);card.appendChild(bb);
+  card.querySelectorAll("pre").forEach(numberLines);
+}
+const quizBtn=el("button","idxbtn",`<svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M7.5 7.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.6V12M10 15.5v.5" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>Quiz`);
+quizBtn.id="quizbtn";quizBtn.type="button";quizBtn.setAttribute("aria-label","Quick quiz on what you have covered");quizBtn.addEventListener("click",()=>showQuiz());$("#weeks").appendChild(quizBtn);
+/* ---------- progress: what has been covered, by syllabus outcome ----------
+   For a learner, or a parent or teacher looking over their shoulder. Each outcome shows whether a
+   step tagged with it is done in the app (and when), how the learner did on it in quick quizzes,
+   and whether it was covered outside the app (at school or at home: a tick stored in
+   g3-cov@<profile id> as {outcome: date}, included in Save to file). Below that, recent activity
+   by day, from the dates steps were first done (store.when). */
+const covKey=()=>`g3-cov@${me.id}`;
+function coveredElsewhere(){try{return JSON.parse(ls.get(covKey())||"{}")||{};}catch(e){return {};}}
+const dayOf=iso=>iso?new Date(iso+"T00:00:00").toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"}):"";
+function appCoverage(){
+  // outcome -> {steps: [{id,u,title,when}], last: latest date or null}; plus every done step with its date
+  const by={},log=[];
+  UNITS.forEach(u=>{const st0=storeOf(u.id),d=st0.done||{},w=st0.when||{};
+    u.sessions.forEach(se=>se.steps.forEach(st=>{if(!d[st.id])return;const when=w[st.id]||null;
+      log.push({id:st.id,u:u.id,title:st.title,when});
+      (st.outcomes||[]).forEach(o=>{const b=by[o]=by[o]||{steps:[],last:null};b.steps.push({id:st.id,u:u.id,title:st.title,when});if(when&&(!b.last||when>b.last))b.last=when;});}));});
+  return {by,log};
+}
+function quizByOutcome(){const q={};quizHist().log.forEach(e=>Object.entries(e.outcomes||{}).forEach(([o,[ok,of]])=>{const b=q[o]=q[o]||[0,0];b[0]+=ok;b[1]+=of;}));return q;}
+function showProgress(push){
+  if(push!==false)pushOverlay("progress");
+  $(".app").classList.add("browsing");stage.innerHTML="";window.scrollTo({top:0});
+  const card=el("section","step");
+  const top=el("div","idxtop");top.appendChild(el("h2",null,`Progress: ${esc(me.name)}`));
+  const close=el("button","btn ghost","Close");close.type="button";close.addEventListener("click",()=>leaveOverlay());top.appendChild(close);
+  card.appendChild(top);stage.appendChild(card);
+  const {by,log}=appCoverage(),qz=quizByOutcome(),cov=coveredElsewhere(),outs=SYL.outcomes.map(o=>o[0]);
+  const inApp=outs.filter(o=>by[o]).length,elsewhere=outs.filter(o=>!by[o]&&cov[o]).length,quizzes=quizHist().log.length;
+  card.appendChild(el("p",null,`<b>${inApp}</b> of the ${outs.length} syllabus outcomes practised in the app${elsewhere?`, <b>${elsewhere}</b> more covered outside it`:""}. ${log.length} step${log.length===1?"":"s"} done, ${quizzes} quick quiz${quizzes===1?"":"zes"} taken.`));
+  // recent activity, by day
+  card.appendChild(el("h3","idxweek","Recent activity"));
+  const days={};log.filter(e=>e.when).forEach(e=>(days[e.when]=days[e.when]||[]).push(e));
+  quizHist().log.forEach(e=>{const d=new Date(e.t),k=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;(days[k]=days[k]||[]).push({quiz:e});});
+  const keys=Object.keys(days).sort().reverse().slice(0,10);
+  if(!keys.length)card.appendChild(el("p","idxnote",log.length?"Steps done before dates were recorded (29 Nov 2026) have no date.":"Nothing yet."));
+  keys.forEach(k=>{const items=days[k],steps=items.filter(e=>!e.quiz),qs=items.filter(e=>e.quiz);
+    const row=el("div","actrow");
+    row.innerHTML=`<span class="actday">${esc(dayOf(k))}</span><span>${steps.length?`${steps.length} step${steps.length===1?"":"s"}: ${steps.slice(0,4).map(e=>esc(e.title)).join(", ")}${steps.length>4?` and ${steps.length-4} more`:""}`:""}${steps.length&&qs.length?"<br>":""}${qs.map(q=>`Quick quiz: ${q.quiz.n} out of ${q.quiz.of}`).join("<br>")}</span>`;
+    card.appendChild(row);});
+  if(keys.length&&log.some(e=>!e.when))card.appendChild(el("p","idxnote",`${log.filter(e=>!e.when).length} steps were done before dates were recorded, so they have no date.`));
+  // quick quizzes: each one, and every topic across them with the time taken
+  const ql=quizHist().log;
+  if(ql.length){
+    card.appendChild(el("h3","idxweek","Quick quizzes"));
+    const topics={};ql.forEach(e=>(e.qs||[]).forEach(r=>{if(!r.t)return;const b=topics[r.t]=topics[r.t]||{ok:0,of:0,secs:0,timed:0,last:0};
+      b.of++;if(r.good)b.ok++;if(r.s!=null){b.secs+=r.s;b.timed++;}b.last=Math.max(b.last,e.t);}));
+    const tk=Object.entries(topics).sort((a,b)=>a[1].ok/a[1].of-b[1].ok/b[1].of||a[0].localeCompare(b[0]));
+    if(tk.length){
+      card.appendChild(el("p","idxnote","Each topic across all quizzes, weakest first, with the average time per question."));
+      const tb=el("div","quizout");
+      tk.forEach(([t,b])=>{const r=el("div","quizrow topicrow"+(b.ok===b.of?" ok":""));
+        r.innerHTML=`<span class="quizscore">${b.ok}/${b.of}</span><span>${esc(t)}</span><span class="idxmeta">${b.timed?fmtSecs(b.secs/b.timed)+" avg":""}</span>`;tb.appendChild(r);});
+      card.appendChild(tb);
+    }
+    ql.slice().reverse().forEach(e=>{const r=el("div","actrow quizlog");
+      const when=new Date(e.t);
+      r.innerHTML=`<span class="actday">${esc(when.toLocaleDateString(undefined,{day:"numeric",month:"short"}))} ${esc(when.toLocaleTimeString(undefined,{hour:"numeric",minute:"2-digit"}))}</span><span><b>${e.n} out of ${e.of}</b>${e.secs!=null?` in ${fmtSecs(e.secs)}`:""} · ${esc((e.units||[]).join(", "))} </span>`;
+      if(e.qs){const b=el("button","linkbtn","See answers");b.type="button";b.addEventListener("click",()=>showPastQuiz(e.t));r.lastChild.appendChild(b);}
+      else r.lastChild.appendChild(el("span","idxmeta","answers not kept"));
+      card.appendChild(r);});
+  }
+  // every outcome, by module
+  card.appendChild(el("h3","idxweek","By syllabus outcome"));
+  card.appendChild(el("p","idxnote","Tick “Covered outside the app” for topics done at school or at home. Ticks are saved for this profile only."));
+  let lastM=null;
+  SYL.outcomes.forEach(([o,sum])=>{
+    if(o[0]!==lastM){lastM=o[0];const mo=outs.filter(x=>x[0]===lastM);
+      card.appendChild(el("div","idxsession",`Module ${lastM}: ${esc(SYL.modules[lastM]||"")} · ${mo.filter(x=>by[x]||cov[x]).length} of ${mo.length} covered`));}
+    const b=by[o],q=qz[o];
+    const row=el("div","covrow"+(b||cov[o]?" yes":""));
+    const chips=[];
+    if(b)chips.push(`<span class="chip good">In the app${b.last?" · "+esc(dayOf(b.last)):""}</span>`);
+    if(q)chips.push(`<span class="chip${q[0]/q[1]<.6?" warn":""}">Quizzes ${q[0]}/${q[1]}</span>`);
+    const home=CAT[G3.catalogue.find(u=>G3.outcomesOf(u.outcomes).includes(o))?.id];
+    if(!b&&home)chips.push(`<span class="chip">Unit ${esc(home.id)}${BUILT[home.id]?"":G3.paywall.locked(home.id)?" (locked)":" (coming later)"}</span>`);
+    row.innerHTML=`<span class="oid">${esc(o)}</span><span class="covsum">${esc(sum)}</span><span class="chips">${chips.join("")}</span>`;
+    const lab=el("label","covtick");const cb=el("input");cb.type="checkbox";cb.checked=!!cov[o];
+    cb.addEventListener("change",()=>{const c=coveredElsewhere();if(cb.checked)c[o]=new Date().toISOString().slice(0,10);else delete c[o];ls.set(covKey(),JSON.stringify(c));row.classList.toggle("yes",!!(b||cb.checked));});
+    lab.append(cb,document.createTextNode("Covered outside the app"));row.appendChild(lab);
+    card.appendChild(row);
+  });
+}
+const progLink=el("button","linkbtn","Progress");progLink.id="progress";progLink.type="button";
+progLink.addEventListener("click",()=>{if(me&&me.name)showProgress();});$("#rename").before(progLink);
+const idxBtn=el("button","idxbtn",`<svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 13l4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Index`);
+idxBtn.id="idxbtn";idxBtn.type="button";idxBtn.setAttribute("aria-label","Index and search (shortcut: /)");idxBtn.addEventListener("click",()=>showIndex());$("#weeks").appendChild(idxBtn);
+document.addEventListener("keydown",e=>{
+  const typing=/^(INPUT|TEXTAREA)$/.test(document.activeElement&&document.activeElement.tagName);
+  if(e.key==="/"&&!typing&&me&&me.name&&!$(".app").classList.contains("browsing")){e.preventDefault();showIndex();}
+  else if(e.key==="Escape"&&$(".app").classList.contains("browsing")){closeIndex();}
+});
+$("#next").addEventListener("click",()=>{const st=step();if(st.type==="learn"){store.done[st.id]=true;save();}
+  if(lastStep()&&NEXT_UNIT){if(NEXT_UNIT.locked){showUnlock(NEXT_UNIT.id);return;}openUnit(NEXT_UNIT.id);return;}
+  if(cur.i<stepsOf(cur.s).length-1)go(cur.s,cur.i+1);else if(cur.s<SESSIONS.length-1)go(cur.s+1,0);});
+$("#back").addEventListener("click",()=>{if(cur.i>0)go(cur.s,cur.i-1);else if(cur.s>0)go(cur.s-1,stepsOf(cur.s-1).length-1);});
+let armed=false;
+$("#reset").addEventListener("click",e=>{if(!armed){armed=true;e.target.textContent="Tap again to erase your code and progress";setTimeout(()=>{armed=false;e.target.textContent="Reset progress";},4000);return;}
+  store={done:{},code:{},pos:{s:0,i:0},fields:{}};save();armed=false;e.target.textContent="Reset progress";go(0,0);});
+window.addEventListener("popstate",e=>{const st=e.state||{};
+  $(".app").classList.remove("browsing","needname");
+  setUnit(new URLSearchParams(location.search).get("u"));   // each entry's URL names the unit under it
+  if(st.v==="index"&&me&&me.name)return showIndex(st.q||"",false);
+  if(st.v==="profiles"&&me)return showProfiles();
+  if(st.v==="why"&&me&&me.name)return showWhy(false);
+  if(st.v==="course"&&me&&me.name)return showCourse(false);
+  if(st.v==="quiz"&&me&&me.name)return showQuiz(false);
+  if(st.v==="progress"&&me&&me.name)return showProgress(false);
+  if(st.v==="pastquiz"&&me&&me.name)return showPastQuiz(st.t,false);
+  const t=STEP_INDEX[st.id||new URLSearchParams(location.search).get("at")];
+  if(t&&t.u===UNIT.id)go(t.s,t.i,false);else render();
+});
+render();
+// A reload, or coming back to this page, may land on an index or profiles entry: show it again.
+if(viewIs("index")&&me&&me.name)showIndex(history.state.q||"",false);
+else if(viewIs("profiles")&&me&&me.name)showProfiles();
+else if(viewIs("why")&&me&&me.name)showWhy(false);
+else if(viewIs("course")&&me&&me.name)showCourse(false);
+else if(viewIs("quiz")&&me&&me.name)showQuiz(false);
+else if(viewIs("progress")&&me&&me.name)showProgress(false);
+else if(viewIs("pastquiz")&&me&&me.name)showPastQuiz(history.state.t,false);
+else history.replaceState({v:"step",id:step().id},"",stepUrl());
+if(G3.paywall.on&&me&&me.name){
+  // QS was read at startup: the step's own address has replaced ?paid= and ?unlock= by now
+  if(QS.get("paid"))claimPaid(QS.get("paid"));
+  else if(QS.get("unlock"))showUnlock();
+  else if(QS.get("why"))showWhy();
+  else if(askedUnit&&G3.paywall.locked(askedUnit))showUnlock(askedUnit);
+}
+})();
+</script>
+</body>
+</html>
